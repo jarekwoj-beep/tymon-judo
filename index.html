@@ -13,10 +13,10 @@
   <link id="appleTouchIcon2" rel="apple-touch-icon" sizes="180x180" href="tymon1.jpeg">
   <link id="standardFavicon" rel="icon" type="image/jpeg" href="tymon1.jpeg">
 
-  <!-- Bezpieczne wczytywanie klucza API z pliku config.js (window.ENV_GEMINI_API_KEY) -->
+  <!-- Bezpieczne wczytywanie klucza API z lokalnego pliku config.js (window.ENV_GEMINI_API_KEY) -->
   <script src="config.js" onerror="/* Klucz API wczytywany bezpiecznie z localStorage */"></script>
 
-  <title>TYMON JUDO – KODOKAN, EGZAMIN & ZAWODY v28.0</title>
+  <title>TYMON JUDO – KODOKAN, EGZAMIN & ZAWODY v29.0</title>
   <style>
     :root {
       --bg: #050811; --card: #0f172a; --panel: #1e293b;
@@ -63,8 +63,8 @@
     .btn-yt { background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; }
     .btn-ghost { background: var(--panel); border: 1px solid rgba(255,255,255,0.22); color: var(--txt); }
     .belt-quick-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 9px; }
-    .belt-chip { background: var(--panel); border: 1.5px solid rgba(255,255,255,0.2); color: var(--txt); padding: 6px 10px; border-radius: 99px; font-size: 0.73rem; font-weight: 800; cursor: pointer; }
-    .belt-chip.active { background: linear-gradient(135deg, var(--gold), var(--orange)); color: #000; border-color: #fff; }
+    .belt-chip { background: var(--panel); border: 1.5px solid rgba(255,255,255,0.2); color: var(--txt); padding: 7px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
+    .belt-chip.active { background: linear-gradient(135deg, var(--gold), var(--orange)); color: #000; border-color: #fff; box-shadow: 0 0 12px rgba(250,204,21,0.35); }
     .tech-pills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 7px; margin-top: 8px; max-height: 270px; overflow-y: auto; padding: 7px; background: #070b14; border-radius: 12px; border: 1px solid rgba(0,240,255,0.3); }
     .tech-pill-card { background: var(--panel); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 8px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
     .tech-pill-card.active { background: rgba(250,204,21,0.22); border: 2px solid var(--gold); }
@@ -87,15 +87,35 @@
     .week-days-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 6px; margin-bottom: 10px; }
     .day-pill-btn { background: var(--panel); border: 1px solid rgba(255,255,255,0.18); color: var(--txt); padding: 8px; border-radius: 10px; font-size: 0.73rem; font-weight: 800; cursor: pointer; }
     .day-pill-btn.active { background: linear-gradient(135deg, var(--gold), var(--orange)); color: #000; border-color: #fff; }
-    .exam-group-box { background: #080d1a; border: 1px solid rgba(250,204,21,0.28); border-radius: 12px; padding: 11px; margin-bottom: 11px; }
-    .exam-group-title { font-size: 0.84rem; font-weight: 900; color: var(--gold); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
-    .exam-check-row { background: #0f172a; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 9px 10px; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .exam-check-row.checked { border-color: var(--green); background: rgba(16,185,129,0.1); }
-    .side-check-pill { display: inline-flex; align-items: center; gap: 5px; background: var(--panel); border: 1px solid rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 8px; font-size: 0.73rem; font-weight: 800; cursor: pointer; }
-    .side-check-pill.done { border-color: var(--green); color: var(--green); }
-    .dict-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 7px; margin-top: 8px; }
-    .dict-card { background: #070c18; border: 1px solid rgba(0,240,255,0.22); border-radius: 10px; padding: 8px 10px; font-size: 0.76rem; }
-    .dict-card strong { color: var(--gold); display: block; margin-bottom: 3px; }
+
+    /* NOWY, CZYSTY UKŁAD AKORDEONOWY EGZAMINU (v29.0) */
+    .exam-summary-banner { background: linear-gradient(135deg, #0b1326, #172554); border: 1.5px solid var(--gold); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .exam-section-block { background: #080d19; border: 1px solid rgba(255,255,255,0.13); border-radius: 14px; padding: 11px; margin-bottom: 12px; }
+    .exam-section-header { font-size: 0.88rem; font-weight: 900; color: var(--gold); padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid rgba(250,204,21,0.25); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .exam-acc-item { background: #0f172a; border: 1px solid rgba(255,255,255,0.12); border-radius: 11px; margin-bottom: 7px; overflow: hidden; transition: border-color 0.2s; }
+    .exam-acc-item.done-all { border-color: var(--green); background: rgba(16,185,129,0.07); }
+    .exam-acc-item.open { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(250,204,21,0.3); }
+    .exam-acc-head { padding: 10px 11px; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+    .exam-acc-head:hover { background: rgba(255,255,255,0.03); }
+    .exam-acc-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 190px; }
+    .exam-belt-tag { font-size: 0.66rem; font-weight: 900; padding: 3px 7px; border-radius: 6px; white-space: nowrap; border: 1px solid rgba(255,255,255,0.2); }
+    .tag-k6 { background: #f8fafc; color: #0f172a; }
+    .tag-k5 { background: #facc15; color: #0f172a; }
+    .tag-k45 { background: linear-gradient(90deg, #facc15 50%, #f97316 50%); color: #000; }
+    .tag-k4 { background: #f97316; color: #fff; }
+    .tag-k35 { background: linear-gradient(90deg, #f97316 50%, #10b981 50%); color: #fff; }
+    .tag-k3 { background: #10b981; color: #052e16; }
+    .exam-acc-title { font-size: 0.82rem; font-weight: 800; color: var(--txt); line-height: 1.35; }
+    .exam-acc-chevron { font-size: 0.74rem; color: var(--blue); font-weight: 900; transition: transform 0.2s; margin-left: 4px; }
+    .exam-acc-item.open .exam-acc-chevron { transform: rotate(180deg); color: var(--gold); }
+    .exam-acc-checks { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .side-check-pill { display: inline-flex; align-items: center; gap: 4px; background: var(--panel); border: 1px solid rgba(255,255,255,0.22); padding: 4px 8px; border-radius: 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+    .side-check-pill.done { border-color: var(--green); background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .exam-acc-drawer { display: none; padding: 11px 12px; background: #070b15; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; }
+    .exam-acc-item.open .exam-acc-drawer { display: block; }
+    .exam-drawer-desc { color: #e2e8f0; white-space: pre-line; line-height: 1.48; margin-bottom: 10px; padding: 9px 10px; background: rgba(30,41,59,0.65); border-left: 3px solid var(--gold); border-radius: 8px; }
+    .exam-drawer-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
     nav.ios-bottom-dock { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(10,15,28,0.98); border-top: 1.5px solid rgba(250,204,21,0.35); padding: 6px 2px calc(6px + var(--safe-bottom)); display: grid; grid-template-columns: repeat(8, 1fr); gap: 1px; z-index: 2000; }
     nav.ios-bottom-dock button { background: transparent; border: none; color: var(--dim); padding: 5px 1px; border-radius: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     nav.ios-bottom-dock button .dock-icon { font-size: 1.02rem; }
@@ -119,14 +139,14 @@
   <div class="hud-brand" onclick="window.scrollTo({top:0, behavior:'smooth'})">
     <div class="kodokan-crest">講</div>
     <div class="hud-title">
-      <h1>TYMON JUDO – KODOKAN, EGZAMIN & ZAWODY v28.0</h1>
-      <span>Kodokan + Egzamin PZJ/MOSiR Bochnia + Młody Judoka + HIIT</span>
+      <h1>TYMON JUDO – KODOKAN, EGZAMIN & ZAWODY v29.0</h1>
+      <span>Pełna Lista Skumulowana na Pas (Od Białego) + Rozwijane Opcje YT</span>
     </div>
   </div>
   <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
     <span class="status-pill" id="hudStatusIndicator" onclick="toggleConfigModal()">⚪ Chmura | ⚪ AI</span>
     <div class="lvl-pill">⚡ LVL <span id="lvlNumber">1</span> (<span id="expNumber">0</span> EXP)</div>
-    <button class="btn btn-gold" style="padding:5px 8px; font-size:0.71rem;" onclick="toggleKumiKataModal()">🖐️ 5 Trików Kołnierza</button>
+    <button class="btn btn-gold" style="padding:5px 8px; font-size:0.71rem;" onclick="switchTabById('pane-exam')">🎓 Lista na Pas</button>
     <button class="btn btn-blue" style="padding:5px 8px; font-size:0.71rem;" onclick="syncWithCloud('save')" id="cloudSyncBtn">☁️ Zapisz</button>
     <button class="btn btn-ghost" style="padding:5px 8px; font-size:0.71rem;" onclick="toggleConfigModal()">⚙️</button>
   </div>
@@ -161,7 +181,7 @@
 <!-- MODAL KONFIGURACJI CHMURY, GEMINI API, TRANSFERU I RESETU -->
 <div class="container" id="configModal" style="display:none;">
   <div class="card" style="border:2px solid var(--gold);">
-    <h2>⚙️ Chmura Google, Klucz Gemini AI, Transfer na Telefon & Reset <button class="btn btn-ghost" onclick="toggleConfigModal()">Zamknij</button></h2>
+    <h2>⚙️ Chmura Google, Klucz Gemini AI (3.5 / 3.8 Flash), Transfer & Reset <button class="btn btn-ghost" onclick="toggleConfigModal()">Zamknij</button></h2>
     <p style="font-size:0.77rem; color:var(--dim); margin-bottom:4px;"><strong>1. Link Web App Google Apps Script:</strong></p>
     <input type="text" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
     <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
@@ -171,7 +191,7 @@
       <label class="btn btn-ghost" style="cursor:pointer; margin:0;">📂 Wczytaj <input type="file" accept=".json" style="display:none;" onchange="importSaveFile(event)"></label>
     </div>
 
-    <p style="font-size:0.77rem; color:var(--dim); margin-bottom:4px;"><strong>2. Bezpieczny Klucz Gemini API (Model 2.5 / 3 Flash + Auto-Detekcja):</strong> Wczytywany wyłącznie z <code>window.ENV_GEMINI_API_KEY</code> (plik <code>config.js</code>) lub <code>localStorage</code>. Nigdy nie umieszczaj klucza na stałe w publicznym kodzie!</p>
+    <p style="font-size:0.77rem; color:var(--dim); margin-bottom:4px;"><strong>2. Bezpieczny Klucz Gemini API (Modele 2026: 3.5 Flash-Lite / 3.8 Flash / 3 Flash):</strong> Wczytywany wyłącznie z pliku <code>config.js</code> (<code>window.ENV_GEMINI_API_KEY</code>) lub lokalnie z <code>localStorage</code>. Nigdy nie wpisuj klucza na stałe w kodzie HTML ani nie udostępniaj go publicznie!</p>
     <input type="password" id="apiKeyField" placeholder="Wklej swój klucz Gemini API z Google AI Studio (AIzaSy...)">
     <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
       <button class="btn btn-green" onclick="saveApiKeySafe()">💾 Zapisz klucz AI lokalnie</button>
@@ -188,7 +208,7 @@
 
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-top:1px solid rgba(255,255,255,0.1); padding-top:8px;">
       <span style="font-size:0.77rem; color:var(--red); font-weight:800;">🔄 Wyzerować postępy Tymona do LVL 1 (0 EXP)?</span>
-      <button class="btn" onclick="resetAllProgressToZero()">🔄 ZRESETUJ WSZYSTKO DO ZERA (LVL 1 / 0 EXP)</button>
+      <button class="btn" onclick="resetAllProgressToZero()">🔄 ZRESETUJ WSZYSTKO DO ZERA</button>
     </div>
     <p id="configStatusMsg" style="font-size:0.8rem; margin-top:8px; color:var(--green); font-weight:700; white-space:pre-wrap;"></p>
   </div>
@@ -202,13 +222,13 @@
     </div>
     <div>
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-        <h2 style="font-size:0.92rem; color:#fff; margin:0;">🥋 TYMON (11 LAT, ~41.8 KG) – PAS ŻÓŁTY (5 KYU) ➔ CEL: 4.5 KYU & ZAWODY</h2>
+        <h2 style="font-size:0.92rem; color:#fff; margin:0;">🥋 TYMON (11 LAT, ~41.8 KG) – PAS ŻÓŁTY ➔ CEL: 4.5 KYU & 4 KYU</h2>
         <div style="display:flex; gap:5px; flex-wrap:wrap;">
-          <button class="btn btn-gold" onclick="switchTabById('pane-exam')">🎓 Egzamin PZJ/MOSiR (<span id="heroExamPct">0%</span>)</button>
-          <button class="btn btn-green" onclick="switchTabById('pane-tournament')">⚔️ Zawody & Anty-Zielony Pas</button>
-          <button class="btn btn-purple" onclick="switchTabById('pane-speed')">🚀 Szybkość HIIT</button>
+          <button class="btn btn-gold" onclick="switchTabById('pane-exam')">🎓 Pełna Lista na Egzamin (<span id="heroExamPct">0%</span>)</button>
+          <button class="btn btn-green" onclick="switchTabById('pane-tournament')">⚔️ Zawody</button>
+          <button class="btn btn-purple" onclick="switchTabById('pane-speed')">🚀 HIIT</button>
           <button class="btn btn-blue" onclick="switchTabById('pane-plan')">📅 Plan (<span id="planCounterTop">3</span>)</button>
-          <button class="btn btn-ghost" style="padding:6px 8px; font-size:0.71rem;" onclick="resetAllProgressToZero()">🔄 Reset</button>
+          <button class="btn btn-ghost" style="padding:6px 8px; font-size:0.71rem;" onclick="toggleKumiKataModal()">🖐️ 5 Trików</button>
         </div>
       </div>
       <div class="mastery-grid" id="masteryGoalsContainer"></div>
@@ -218,53 +238,95 @@
 
 <div class="container" id="mainWorkspaceAnchor">
 
-  <!-- ZAKŁADKA 1: WSZYSTKIE TECHNIKI POD KAŻDY PAS KODOKAN & PZJUDO -->
-  <div id="pane-kodokan" class="tab-pane active">
+  <!-- ZAKŁADKA 1 (DOMYŚLNA POD PRZYGOTOWANIA): PEŁNA SKUMULOWANA LISTA EGZAMINACYJNA OD BIAŁEGO PASA -->
+  <div id="pane-exam" class="tab-pane active">
+    <div class="card" style="border:2px solid var(--gold);">
+      <h2>
+        <span>🎓 Pełna Lista Egzaminacyjna na Pas (Od Białego Pasa w Jednym Miejscu!)</span>
+        <span style="font-size:0.82rem; color:var(--green);" id="examReadinessBadge">Gotowość: 0%</span>
+      </h2>
+      <p style="font-size:0.79rem; color:var(--dim); margin-bottom:9px;">
+        Wybierz pas docelowy poniżej. Otrzymasz <strong>kompletną listę wszystkiego od Białego Pasa (6 Kyu) aż do wybranego stopnia</strong> (zgodnie z PZJudo, MOSiR Bochnia i Młodym Judoką). <strong>Kliknij w dowolną pozycję na liście</strong>, aby rozwinąć instrukcję, wideo YouTube, symulator lub dodać ją do planu dnia!
+      </p>
+
+      <!-- WYBÓR PASA DOCELOWEGO -->
+      <div class="belt-quick-bar" id="examTargetBeltBar">
+        <button class="belt-chip" data-belt="6" onclick="selectCumulativeExamBelt(6)">⚪ 6 Kyu (Biały)</button>
+        <button class="belt-chip" data-belt="5" onclick="selectCumulativeExamBelt(5)">🟡 5 Kyu (Żółty)</button>
+        <button class="belt-chip active" data-belt="4.5" onclick="selectCumulativeExamBelt(4.5)">🟡🟠 4.5 Kyu (Żółto-Pomarańczowy – Cel Tymka!)</button>
+        <button class="belt-chip" data-belt="4" onclick="selectCumulativeExamBelt(4)">🟠 4 Kyu (Pomarańczowy)</button>
+        <button class="belt-chip" data-belt="3.5" onclick="selectCumulativeExamBelt(3.5)">🟠🟢 3.5 Kyu (Pom.-Zielony)</button>
+        <button class="belt-chip" data-belt="3" onclick="selectCumulativeExamBelt(3)">🟢 3 Kyu (Zielony)</button>
+      </div>
+
+      <!-- PODSUMOWANIE WYBRANEGO PASA + FILTRY WIDOKU -->
+      <div class="exam-summary-banner">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <strong style="color:var(--gold); font-size:0.86rem;" id="examBannerHeading">🟡🟠 Program Skumulowany: od 6 Kyu (Biały) do 4.5 Kyu (Żółto-Pomarańczowy)</strong>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button class="btn btn-ghost" style="padding:5px 9px; font-size:0.71rem;" id="btnFilterAllExam" onclick="setExamFilterMode('all')">📋 Pokaż wszystko</button>
+            <button class="btn btn-ghost" style="padding:5px 9px; font-size:0.71rem;" id="btnFilterTodoExam" onclick="setExamFilterMode('todo')">🎯 Tylko niezaliczone</button>
+            <button class="btn btn-ghost" style="padding:5px 9px; font-size:0.71rem;" onclick="toggleAllExamDrawers()">↕️ Rozwiń / Zwiń opisy</button>
+          </div>
+        </div>
+        <div id="examBannerSubInfo" style="font-size:0.77rem; color:var(--txt); margin-bottom:8px;"></div>
+        <div class="mastery-bar-bg" style="height:10px;">
+          <div id="examReadinessBar" class="mastery-bar-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <!-- OKIENKO ODPOWIEDZI AI EGZAMINATORA (POJAWIA SIĘ TYLKO GDY UŻYTKOWNIK KLIKNIE "ZAPYTAJ AI") -->
+      <div id="aiExaminerOutput" style="display:none; margin-bottom:12px; padding:11px; background:#0b1326; border:1.5px solid var(--purple); border-radius:11px; font-size:0.8rem; white-space:pre-line;"></div>
+
+      <!-- JEDNA UPORZĄDKOWANA LISTA SKUMULOWANA (AKORDEON) -->
+      <div id="examCumulativeAccordionBox"></div>
+    </div>
+  </div>
+
+  <!-- ZAKŁADKA 2: SYMULATOR 4 KROKÓW I STACJE DOMOWE (44 TECHNIKI KODOKAN) -->
+  <div id="pane-kodokan" class="tab-pane">
     <div class="card">
       <h2>
-        <span>🥋 1. Wszystkie Techniki Egzaminacyjne Pod Dany Pas (Kodokan & PZJudo)</span>
+        <span>🥋 Symulator Ruchu 4 Kroków & Stacje Treningu Domowego (Kodokan)</span>
         <span style="font-size:0.73rem; color:var(--green);" id="techCountBadge">Dostępne techniki: 28</span>
       </h2>
-      <p style="font-size:0.78rem; color:var(--dim); margin-bottom:7px;">
-        Kliknij pas poniżej, aby wyświetlić <strong>wszystkie wymagane techniki na ten stopień</strong> (każda ma dokładną instrukcję pracy nóg bez krzyżowania, ćwiczeń na gumach, obrony, kontry oraz wideo YouTube):
-      </p>
       <div class="belt-quick-bar">
         <button class="belt-chip" id="chipBelt_6_only" onclick="quickSelectBelt('6', 'only_selected_belt')">⚪ Tylko 6 Kyu</button>
         <button class="belt-chip" id="chipBelt_5_only" onclick="quickSelectBelt('5', 'only_selected_belt')">🟡 Tylko 5 Kyu</button>
-        <button class="belt-chip active" id="chipBelt_4.5_belt_order" onclick="quickSelectBelt('4.5', 'belt_order')">🟡🟠 Pełny Egzamin do 4.5 Kyu</button>
+        <button class="belt-chip active" id="chipBelt_4.5_belt_order" onclick="quickSelectBelt('4.5', 'belt_order')">🟡🟠 Do 4.5 Kyu</button>
         <button class="belt-chip" id="chipBelt_4.5_only" onclick="quickSelectBelt('4.5', 'only_selected_belt')">🎯 Nowe na 4.5 Kyu</button>
         <button class="belt-chip" id="chipBelt_4_only" onclick="quickSelectBelt('4', 'only_selected_belt')">🟠 Nowe na 4 Kyu</button>
-        <button class="belt-chip" id="chipBelt_3.5_only" onclick="quickSelectBelt('3.5', 'only_selected_belt')">🟠🟢 Nowe na 3.5 Kyu + Uchi-mata</button>
-        <button class="belt-chip" id="chipBelt_3_belt_order" onclick="quickSelectBelt('3', 'belt_order')">🟢 Wszystkie do 3 Kyu (44!)</button>
+        <button class="belt-chip" id="chipBelt_3.5_only" onclick="quickSelectBelt('3.5', 'only_selected_belt')">🟠🟢 Nowe na 3.5 Kyu</button>
+        <button class="belt-chip" id="chipBelt_3_belt_order" onclick="quickSelectBelt('3', 'belt_order')">🟢 Wszystkie do 3 Kyu (44)</button>
       </div>
 
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:8px;">
         <div>
           <label>1. Stopień Kyu:</label>
           <select id="kdkBeltSelect" onchange="populateKodokanTechList()">
-            <option value="4.5" selected>🟡🟠 Do 4.5 Kyu – Żółto-Pomarańczowy Pas (Cel Tymka!)</option>
-            <option value="5">🟡 Do 5 Kyu – Żółty Pas (6+5 Kyu)</option>
+            <option value="4.5" selected>🟡🟠 Do 4.5 Kyu – Żółto-Pomarańczowy Pas</option>
+            <option value="5">🟡 Do 5 Kyu – Żółty Pas</option>
             <option value="4">🟠 Do 4 Kyu – Pomarańczowy Pas</option>
-            <option value="3.5">🟠🟢 Do 3.5 Kyu – Pomarańczowo-Zielony Pas (Z Uchi-matą!)</option>
-            <option value="3">🟢 Do 3 Kyu – Pełny Zielony Pas (Wszystkie techniki!)</option>
-            <option value="6">⚪ 6 Kyu – Biały Pas (Fundamenty)</option>
+            <option value="3.5">🟠🟢 Do 3.5 Kyu – Pomarańczowo-Zielony Pas</option>
+            <option value="3">🟢 Do 3 Kyu – Pełny Zielony Pas</option>
+            <option value="6">⚪ 6 Kyu – Biały Pas</option>
           </select>
         </div>
         <div>
           <label>2. Dział Techniczny:</label>
           <select id="kdkGroupSelect" onchange="populateKodokanTechList()">
-            <option value="all">🔥 Wszystkie Działy (Nożne, Ręczne, Biodrowe, Parter)</option>
-            <option value="ashi">🦵 1. Podcięcia i Rzuty Nożne (Ashi-waza + Uchi-mata)</option>
-            <option value="te">✋ 2. Rzuty Ręczne (Te-waza: Ippon-seoi, Morote-seoi, Tai-otoshi)</option>
-            <option value="koshi">🌪️ 3. Rzuty Biodrowe i Poświęcenia (Koshi / Sutemi)</option>
-            <option value="ne">🔒 4. Parter (Ne-waza): Trzymania, Wyjścia i Obracanie Żółwia</option>
+            <option value="all">🔥 Wszystkie Działy</option>
+            <option value="ashi">🦵 1. Rzuty Nożne (Ashi-waza)</option>
+            <option value="te">✋ 2. Rzuty Ręczne (Te-waza)</option>
+            <option value="koshi">🌪️ 3. Biodrowe i Poświęcenia (Koshi / Sutemi)</option>
+            <option value="ne">🔒 4. Parter (Ne-waza)</option>
           </select>
         </div>
         <div>
           <label>3. Zakres Pasa:</label>
           <select id="kdkSortSelect" onchange="populateKodokanTechList()">
-            <option value="belt_order">📚 Wszystkie techniki kumulatywnie do wybranego pasa</option>
-            <option value="only_selected_belt">🎯 Pokaż TYLKO techniki z wybranego wyżej pasa</option>
+            <option value="belt_order">📚 Kumulatywnie od Białego do wybranego</option>
+            <option value="only_selected_belt">🎯 Tylko z wybranego wyżej pasa</option>
           </select>
         </div>
       </div>
@@ -274,16 +336,13 @@
     <div id="kodokanMasterContainer" class="card"></div>
   </div>
 
-  <!-- ZAKŁADKA 2: WALKA NA ZAWODACH, ANTY-CHAOS & ANTY-ZIELONY PAS -->
+  <!-- ZAKŁADKA 3: WALKA NA ZAWODACH, ANTY-CHAOS & ANTY-ZIELONY PAS -->
   <div id="pane-tournament" class="tab-pane">
     <div class="card" style="border:2px solid var(--green);">
       <h2>
-        <span>⚔️ 2. Centrum Walki Turniejowej Tymka – Anty-Chaos, Walka Bokiem & Anty-Zielony Pas!</span>
+        <span>⚔️ Centrum Walki Turniejowej Tymka – Anty-Chaos, Walka Bokiem & Anty-Zielony Pas!</span>
         <button class="btn btn-gold" onclick="toggleKumiKataModal()">🖐️ 5 Trików Kołnierza</button>
       </h2>
-      <p style="font-size:0.8rem; color:var(--dim); margin-bottom:10px;">
-        Gotowe instrukcje jak reagować na szarpanie za kark, sztywne ręce oraz ataki wyższych stopni (Pomarańczowy 4 Kyu / Zielony Pas 3 Kyu):
-      </p>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
         <button class="cam-btn active" id="tourneyFilter_all" onclick="renderTournamentCards('all')">🔥 Wszystkie Scenariusze (12)</button>
         <button class="cam-btn" id="tourneyFilter_green" onclick="renderTournamentCards('green')">🟢 Jak pokonać Zielony Pas (3 Kyu)</button>
@@ -294,11 +353,11 @@
     </div>
   </div>
 
-  <!-- ZAKŁADKA 3: INTELIGENTNY PLAN TYGODNIA -->
+  <!-- ZAKŁADKA 4: INTELIGENTNY PLAN TYGODNIA -->
   <div id="pane-plan" class="tab-pane">
     <div class="card" style="border:2px solid var(--gold);">
       <h2>
-        <span>📅 3. Plan Tygodnia Tymona – Wybierz Technikę, a System Ułoży Cały Trening!</span>
+        <span>📅 Plan Tygodnia Tymona – Kreator Treningu Domowego</span>
         <div style="display:flex; gap:6px;">
           <button class="btn btn-gold" style="padding:4px 9px; font-size:0.72rem;" onclick="toggleKumiKataModal()">🖐️ 5 Trików Kołnierza</button>
           <button class="btn btn-ghost" style="padding:4px 9px; font-size:0.72rem;" onclick="resetCurrentDayToDefault()">🔄 Przywróć domyślny dzień</button>
@@ -308,12 +367,12 @@
 
       <div style="background:#070c18; border:2px solid var(--blue); border-radius:12px; padding:11px; margin-top:6px;">
         <strong style="color:var(--blue); font-size:0.83rem; display:block; margin-bottom:5px;">
-          ⚡ KREATOR TRENINGU TYMKA: Wybierz dowolną technikę z listy poniżej, a system automatycznie dopisze pod nią pełne instrukcje krok po kroku!
+          ⚡ KREATOR TRENINGU: Wybierz technikę, aby dopisać gotowe stacje treningowe do wybranego dnia:
         </strong>
         <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
           <select id="planQuickTechPicker" style="flex:1; min-width:230px; margin:0;"></select>
-          <button class="btn btn-green" onclick="addSelectedTechFromPicker(false)">➕ Dopisz do dzisiejszego dnia</button>
-          <button class="btn btn-gold" onclick="addSelectedTechFromPicker(true)">🎯 Ustaw jako Główny Temat Dnia!</button>
+          <button class="btn btn-green" onclick="addSelectedTechFromPicker(false)">➕ Dopisz do dnia</button>
+          <button class="btn btn-gold" onclick="addSelectedTechFromPicker(true)">🎯 Ustaw jako Główny Temat!</button>
         </div>
       </div>
     </div>
@@ -354,17 +413,14 @@
     </div>
   </div>
 
-  <!-- ZAKŁADKA 4: SZYBKOŚĆ, CZAS REAKCJI & KONDYCJA TURNIEJOWA HIIT -->
+  <!-- ZAKŁADKA 5: SZYBKOŚĆ, CZAS REAKCJI & KONDYCJA TURNIEJOWA HIIT -->
   <div id="pane-speed" class="tab-pane">
     <div class="grid-2">
       <div class="card" style="border:2px solid var(--blue);">
         <h2>
-          <span>🚀 4. Trener Szybkości, Reakcji i Kondycji Turniejowej Tymka (Judo HIIT)</span>
+          <span>🚀 Trener Szybkości, Reakcji i Kondycji Turniejowej Tymka (Judo HIIT)</span>
           <span style="font-size:0.72rem; color:var(--gold);" id="hiitPhaseBadge">GOTOWY</span>
         </h2>
-        <p style="font-size:0.79rem; color:var(--dim); margin-bottom:8px;">
-          Zegar automatycznie wydaje głosowe komendy sędziowskie <strong>„HAJIME!”</strong> (praca na 100% szybkości) oraz <strong>„MATE!”</strong> (odpoczynek i głęboki oddech nosem):
-        </p>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:6px; margin-bottom:10px;">
           <button class="cam-btn active" id="hiitPreset_speed" onclick="selectHiitProtocol('speed', 10, 15, 8)">
             ⚡ 1. Czysta Szybkość<br><span style="font-size:0.66rem;">8x (10s Max / 15s Przerwy)</span>
@@ -396,49 +452,43 @@
         <div class="station-grid" style="grid-template-columns:1fr;">
           <div class="station-card" style="border-top-color:var(--blue);">
             <h4>⚡ 1. „Losowe HAJIME!” – Czas Reakcji układu nerwowego</h4>
-            <p>INSTRUKCJA KROK PO KROKU:
-1. Kliknij fioletowy przycisk „TEST REAKCJI”. Tymek porusza się lekko na śródstopiu przed gumą (lub leży na brzuchu).
-2. Telefon odczeka losowo od 2 do 5 sekund i krzyknie „HAJIME!”.
-3. W ułamku sekundy Tymek musi wystrzelić i wykonać 3 najszybsze wejścia na gumach! Odpocznij 30s i powtórz 5 razy.</p>
+            <p>1. Kliknij fioletowy przycisk „TEST REAKCJI”. Tymek porusza się lekko na śródstopiu przed gumą.
+2. Telefon odczeka losowo 2–5 sekund i krzyknie „HAJIME!”.
+3. W ułamku sekundy Tymek wykonuje 3 najszybsze wejścia na gumach!</p>
           </div>
           <div class="station-card" style="border-top-color:var(--green);">
-            <h4>🦶 2. „Drabinka z Pasa Judo” – Zwinność i sprężyna w stawach skokowych</h4>
-            <p>INSTRUKCJA KROK PO KROKU:
-1. Rozłóż pas od judogi prosto na podłodze.
-2. Przez 15 sekund przeskakuj na samym śródstopiu (pięty nie dotykają podłogi!) z lewej na prawą stronę pasa lub nożycowo przód-tył, trzymając ręce wysoko w gardzie Kumi-kata!</p>
+            <h4>🦶 2. „Drabinka z Pasa Judo” – Sprężyna w stawach skokowych</h4>
+            <p>Rozłóż pas od judogi prosto na podłodze i przez 15 sekund przeskakuj na samym śródstopiu lewo-prawo lub przód-tył z rękami w gardzie Kumi-kata!</p>
           </div>
           <div class="station-card" style="border-top-color:var(--gold);">
             <h4>🌪️ 3. „Speed Uchikomi 10s / 15s” – Prędkość wejścia pod rzut</h4>
-            <p>INSTRUKCJA KROK PO KROKU:
-1. Zaczep lekką gumę na wysokości barków. Włącz tryb „1. Czysta Szybkość”.
-2. Przez 10 sekund wykonuj maksymalnie szybkie wejścia w O-uchi-gari lub Ippon-seoi-nage (prosty tor stóp bez krzyżowania!). Przez 15s oddychaj głęboko nosem.</p>
+            <p>Przez 10 sekund wykonuj maksymalnie szybkie wejścia w O-uchi-gari, Tsuri-goshi lub Ippon-seoi-nage bez krzyżowania nóg. Przez 15s głęboki oddech nosem.</p>
           </div>
           <div class="station-card" style="border-top-color:var(--orange);">
-            <h4>🫁 4. „Symulacja 3-Minutowej Walki (6x 20s/10s)” – Żelazne płuca na zawody</h4>
-            <p>INSTRUKCJA KROK PO KROKU:
-Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. Zamiatanie De-ashi-barai ➔ 2. Pompka wpięć w kołnierz ➔ 3. Uchikomi na gumach ➔ 4. Odrzut nóg w tył (Sprawl) ➔ 5. Krewetki i Mosty w parterze ➔ 6. Finisz wejść na 100%!</p>
+            <h4>🫁 4. „Symulacja 3-Minutowej Walki (6x 20s/10s)”</h4>
+            <p>1. De-ashi-barai ➔ 2. Pompka wpięć w kołnierz ➔ 3. Uchikomi na gumach ➔ 4. Sprawl obronny ➔ 5. Krewetki i Mosty ➔ 6. Finisz wejść na 100%!</p>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ZAKŁADKA 5: MOBILNOŚĆ & ROZCIĄGANIE POD JUDO -->
+  <!-- ZAKŁADKA 6: MOBILNOŚĆ & ROZCIĄGANIE POD JUDO -->
   <div id="pane-mobility" class="tab-pane">
     <div class="card">
       <h2>
-        <span>🧘‍♂️ 5. Mobilność, Rozciąganie i Siła pod Judo – Instrukcje Krok po Kroku</span>
+        <span>🧘‍♂️ Mobilność, Rozciąganie i Testy Sprawnościowe pod Judo</span>
         <button class="btn btn-green" onclick="addAllMobilityToPlan()">➕ Dodaj Pady & Mobilność do Planu</button>
       </h2>
       <div class="station-grid" id="mobilityCardsGrid"></div>
     </div>
   </div>
 
-  <!-- ZAKŁADKA 6: ANALIZA WIDEO AI (4 KLATKI + GEMINI API) -->
+  <!-- ZAKŁADKA 7: ANALIZA WIDEO AI (4 KLATKI + GEMINI API) -->
   <div id="pane-video" class="tab-pane">
     <div class="grid-2">
       <div class="card">
-        <h2>🎥 6. Odtwarzacz Walk Slow-Mo + 4-Klatkowa Analiza Wideo AI Sensei</h2>
+        <h2>🎥 Odtwarzacz Walk Slow-Mo + 4-Klatkowa Analiza Wideo AI Sensei</h2>
         <input type="file" id="fightVideoFileInput" accept="video/*" onchange="loadFightVideo(event)">
         <video id="fightVideoPlayer" controls playsinline crossorigin="anonymous" style="width:100%; max-height:230px; background:#000; border-radius:12px; margin-bottom:8px; border:2px solid var(--blue);"></video>
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
@@ -462,15 +512,15 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
         <div class="quest-item">
           <strong>✅ Wniosek #1: Zgranie kierunku obrotu z ręką na kołnierzu!</strong>
           <p style="font-size:0.78rem; color:var(--dim); margin:5px 0;">
-- Gdy LEWA ręka wpina się w kołnierz przy obojczyku, a PRAWA trzyma rękaw ➔ ciągniesz rękaw PRAWĄ ręką do PRAWEGO ucha, obracasz się W PRAWO, stoisz na PRAWEJ nodze i wyrzucasz LEWĄ nogę!<br>
-- Gdy w walce stoisz bokiem i trzymasz lewy kołnierz, ale kręcisz się w lewo na PRAWĄ nogę ➔ LEWA ręka na kołnierzu ciągnie do LEWEGO ucha, a PRAWA wchodzi pod pachę rywala!
+- Gdy LEWA ręka wpina się w kołnierz, a PRAWA trzyma rękaw ➔ ciągniesz rękaw PRAWĄ ręką do PRAWEGO ucha, stoisz na PRAWEJ nodze i wyrzucasz LEWĄ nogę!<br>
+- Gdy stoisz bokiem z lewą ręką na kołnierzu i kręcisz się w lewo na PRAWĄ nogę ➔ LEWA ręka ciągnie do LEWEGO ucha, a PRAWA wchodzi pod pachę!
           </p>
           <button class="btn btn-green" style="width:100%;" onclick="addTechniqueToMyPlan('t35_uchimata')">➕ Wygeneruj Trening Uchi-maty w Planie Dnia</button>
         </div>
         <div class="quest-item" style="border-left-color:var(--red);">
           <strong>🔧 Wniosek #2: Dociążenie stopy w podcięciach + konkret w parterze bez straty tlenu!</strong>
           <p style="font-size:0.78rem; color:var(--dim); margin:5px 0;">
-            Zanim stopa ruszy do podcięcia, wciśnij rękaw i kołnierz w dół. W parterze albo błyskawiczny obrót za dalszy łokieć / trzymanie, albo szybkie wyjście (Most + Krewetka), żeby nie palić sił!
+            Zanim stopa ruszy do podcięcia, wciśnij rękaw i kołnierz w dół. W parterze albo szybki obrót za dalszy łokieć / trzymanie, albo błyskawiczne wyjście (Most + Krewetka)!
           </p>
           <button class="btn btn-green" style="width:100%;" onclick="addTechniqueToMyPlan('t45_turtle1')">➕ Wygeneruj Trening Obracania Żółwia w Planie Dnia</button>
         </div>
@@ -478,12 +528,12 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     </div>
   </div>
 
-  <!-- ZAKŁADKA 7: KALKULATOR PALIWA MŁODEGO JUDOKI TYMKA -->
+  <!-- ZAKŁADKA 8: KALKULATOR PALIWA MŁODEGO JUDOKI TYMKA -->
   <div id="pane-fuel" class="tab-pane">
     <div class="grid-2">
       <div class="card">
         <h2>
-          <span>⚡ 7. Kalkulator Paliwa Młodego Judoki Tymka (~41.6–42 kg)</span>
+          <span>⚡ Kalkulator Paliwa Młodego Judoki Tymka (~41.6–42 kg)</span>
           <span style="font-size:0.73rem; color:var(--green);">Cel: <span id="topGoalLabel">2100 kcal | 85g B</span></span>
         </h2>
         <div class="grid-2" style="gap:6px; margin-bottom:6px;">
@@ -496,9 +546,9 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
             <input type="number" id="tymonKcalTargetInput" step="50" min="1200" max="4000" value="2100" onchange="recalcTymonMacroTargets()">
           </div>
         </div>
-        <label>🔍 Wyszukaj produkt:</label>
-        <input type="text" id="calcSearchInput" placeholder="Wpisz np. Skyr, serek wiejski, banan, kurczak, łosoś..." oninput="initFoodSelect()">
-        <label>1. Wybierz najpopularniejszy produkt funkcjonalny z bazy:</label>
+        <label>🔍 Wyszukaj produkt (rankingi High-Protein 2026):</label>
+        <input type="text" id="calcSearchInput" placeholder="Wpisz np. Skyr, serek wiejski, twaróg, banan, kurczak, łosoś..." oninput="initFoodSelect()">
+        <label>1. Wybierz produkt z bazy:</label>
         <select id="calcFoodSelect" onchange="updateFoodPreview()"></select>
         <div class="grid-2" style="gap:8px;">
           <div>
@@ -508,7 +558,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
               <button class="btn btn-ghost" style="padding:4px 8px; font-size:0.71rem;" onclick="setQuickGrams(100)">100g</button>
               <button class="btn btn-ghost" style="padding:4px 8px; font-size:0.71rem;" onclick="setQuickGrams(150)">150g (Skyr)</button>
               <button class="btn btn-ghost" style="padding:4px 8px; font-size:0.71rem;" onclick="setQuickGrams(200)">200g (Serek)</button>
-              <button class="btn btn-ghost" style="padding:4px 8px; font-size:0.71rem;" onclick="setQuickGrams(250)">250g</button>
+              <button class="btn btn-ghost" style="padding:4px 8px; font-size:0.71rem;" onclick="setQuickGrams(350)">350g (Pitny)</button>
             </div>
           </div>
           <div>
@@ -567,111 +617,36 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     </div>
   </div>
 
-  <!-- ZAKŁADKA 8: KOMPLETNY EGZAMIN PZJ / MOSiR BOCHNIA (TRENER G. MAJ) + MŁODY JUDOKA + YOUTUBE -->
-  <div id="pane-exam" class="tab-pane">
-    <div class="card" style="border:2px solid var(--gold);">
-      <h2>
-        <span>🎓 8. Centrum Egzaminacyjne: PZJudo + MOSiR Bochnia (Trener G. Maj) + Młody Judoka</span>
-        <span style="font-size:0.8rem; color:var(--green);" id="examReadinessBadge">Gotowość: 0%</span>
-      </h2>
-      <p style="font-size:0.79rem; color:var(--dim); margin-bottom:8px;">
-        Pełna, skumulowana lista wymagań: <strong>etykieta Rei-ho, pady Ukemi, rzuty na LEWĄ i PRAWĄ stronę w ruchu (z wideo YouTube „Jak zrobić” i Symulatorem), parter z wyjściami i Żółwiem, testy sprawnościowe oraz teoria</strong>.
-      </p>
-
-      <div class="belt-quick-bar">
-        <button class="belt-chip active" id="examTab_45" onclick="setExamSyllabusBelt('4.5')">🟡🟠 4.5 Kyu – Żółto-Pomarańczowy (Główny Cel Tymka!)</button>
-        <button class="belt-chip" id="examTab_40" onclick="setExamSyllabusBelt('4')">🟠 4 Kyu – Pełny Pas Pomarańczowy (Kolejny Krok)</button>
-        <button class="belt-chip" id="examTab_prev" onclick="setExamSyllabusBelt('prev')">⚪🟡 Fundamenty z 6–5 Kyu (Obowiązkowa Powtórka!)</button>
-      </div>
-
-      <div class="mastery-bar-bg" style="height:11px; margin-bottom:12px;">
-        <div id="examReadinessBar" class="mastery-bar-fill" style="width:0%;"></div>
-      </div>
-
-      <div class="grid-2">
-        <!-- LEWA KOLUMNA: INTERAKTYWNA LISTA TECHNIK (L/P + YOUTUBE + SYMULATOR) -->
-        <div>
-          <div id="examClubMetaCard" class="exam-group-box" style="border-color:var(--blue);"></div>
-          <div id="examChecklistContainer"></div>
-        </div>
-
-        <!-- PRAWA KOLUMNA: MŁODY JUDOKA – PRZEPYTANKA, AI EGZAMINATOR I SŁOWNIK JAPOŃSKI -->
-        <div>
-          <div class="exam-group-box" style="border-color:var(--purple);">
-            <div class="exam-group-title">
-              <span>🎤 Egzaminator Teorii (Pytania jak u Trenera G. Maja)</span>
-              <span id="examTheoryCatBadge" style="font-size:0.7rem; color:var(--blue);">Historia & Zasady</span>
-            </div>
-            <p id="examTheoryQText" style="font-size:0.84rem; font-weight:800; color:#fff; margin-bottom:8px;"></p>
-            <div id="examTheoryAText" style="display:none; padding:9px; background:rgba(16,185,129,0.14); border:1px solid var(--green); border-radius:9px; font-size:0.79rem; color:var(--txt); margin-bottom:8px; white-space:pre-line;"></div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-gold" onclick="drawExamTheoryQuestion()">🎲 Losuj pytanie</button>
-              <button class="btn btn-green" onclick="toggleExamTheoryAnswer()">👁️ Pokaż odpowiedź</button>
-              <button class="btn btn-blue" onclick="speakExamTheory()">🔊 Przeczytaj</button>
-            </div>
-
-            <hr style="border:0; border-top:1px solid rgba(255,255,255,0.12); margin:10px 0;">
-            <label style="font-size:0.75rem; color:var(--dim);">🤖 Symulacja odpowiedzi ustnej przed AI Egzaminatorem (opcjonalnie):</label>
-            <div style="display:flex; gap:6px; margin-top:4px;">
-              <input type="text" id="aiExaminerAnswerInput" placeholder="Wpisz odpowiedź Tymka lub pytanie o technikę..." style="margin:0;">
-              <button class="btn btn-purple" onclick="askAiExaminer()">Sprawdź AI</button>
-            </div>
-            <div id="aiExaminerOutput" style="display:none; margin-top:7px; padding:9px; background:var(--panel); border-left:3px solid var(--gold); border-radius:8px; font-size:0.78rem; white-space:pre-line;"></div>
-          </div>
-
-          <div class="exam-group-box" style="border-color:var(--orange);">
-            <div class="exam-group-title">
-              <span>🎬 Szybkie Linki Oficjalne Kodokan (YouTube)</span>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <a href="https://www.youtube.com/c/KODOKANJUDO/videos" target="_blank" rel="noopener" class="btn btn-yt">▶ Oficjalny Kanał KODOKAN</a>
-              <a href="https://www.kodokan.org/en/techniques/names-of-judo-techniques/" target="_blank" rel="noopener" class="btn btn-blue">📚 Spis Technik Kodokan</a>
-              <a href="https://www.youtube.com/watch?v=bkhBZzE2HpM" target="_blank" rel="noopener" class="btn btn-ghost">▶ Nage-no-Kata</a>
-              <a href="https://www.youtube.com/watch?v=e1eAt15CEMY" target="_blank" rel="noopener" class="btn btn-ghost">▶ Katame-no-Kata</a>
-            </div>
-          </div>
-
-          <div class="exam-group-box">
-            <div class="exam-group-title">
-              <span>📖 Młody Judoka – Kompletna Ściąga Słów, Komend i Liczebników (1–10)</span>
-            </div>
-            <div id="mlodyJudokaDictBox" class="dict-grid"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
 </div>
 
-<!-- DOLNY PASEK NAWIGACJI (8 ZAKŁADEK) -->
+<!-- DOLNY PASEK NAWIGACJI (EGZAMIN JAKO PIERWSZA GŁÓWNA KARTA!) -->
 <nav class="ios-bottom-dock">
-  <button class="active" id="tabBtn-pane-kodokan" onclick="switchTab('pane-kodokan', this)">
-    <span class="dock-icon">🥋</span><span class="dock-label">1. Techniki</span>
+  <button class="active" id="tabBtn-pane-exam" onclick="switchTab('pane-exam', this)">
+    <span class="dock-icon">🎓</span><span class="dock-label">1. Egzamin</span>
+  </button>
+  <button id="tabBtn-pane-kodokan" onclick="switchTab('pane-kodokan', this)">
+    <span class="dock-icon">🥋</span><span class="dock-label">2. Symulator</span>
   </button>
   <button id="tabBtn-pane-tournament" onclick="switchTab('pane-tournament', this)">
-    <span class="dock-icon">⚔️</span><span class="dock-label">2. Zawody</span>
+    <span class="dock-icon">⚔️</span><span class="dock-label">3. Zawody</span>
   </button>
   <button id="tabBtn-pane-plan" onclick="switchTab('pane-plan', this)">
-    <span class="dock-icon">📅</span><span class="dock-label">3. Plan</span>
+    <span class="dock-icon">📅</span><span class="dock-label">4. Plan</span>
   </button>
   <button id="tabBtn-pane-speed" onclick="switchTab('pane-speed', this)">
-    <span class="dock-icon">🚀</span><span class="dock-label">4. HIIT</span>
+    <span class="dock-icon">🚀</span><span class="dock-label">5. HIIT</span>
   </button>
   <button id="tabBtn-pane-mobility" onclick="switchTab('pane-mobility', this)">
-    <span class="dock-icon">🧘‍♂️</span><span class="dock-label">5. Pady/Mob</span>
+    <span class="dock-icon">🧘‍♂️</span><span class="dock-label">6. Pady/Mob</span>
   </button>
   <button id="tabBtn-pane-video" onclick="switchTab('pane-video', this)">
-    <span class="dock-icon">🎥</span><span class="dock-label">6. Wideo AI</span>
+    <span class="dock-icon">🎥</span><span class="dock-label">7. Wideo AI</span>
   </button>
   <button id="tabBtn-pane-fuel" onclick="switchTab('pane-fuel', this)">
-    <span class="dock-icon">⚡</span><span class="dock-label">7. Paliwo</span>
-  </button>
-  <button id="tabBtn-pane-exam" onclick="switchTab('pane-exam', this)">
-    <span class="dock-icon">🎓</span><span class="dock-label">8. Egzamin</span>
+    <span class="dock-icon">⚡</span><span class="dock-label">8. Paliwo</span>
   </button>
 </nav>
-<!-- === KONIEC CZĘŚCI 1 Z 3 (Poniżej wkleisz Część 2 z 3!) === -->
+<!-- === KONIEC CZĘŚCI 1 Z 3 (Wklej poniżej Część 2 z 3!) === -->
   <!-- === POCZĄTEK CZĘŚCI 2 Z 3 (Wklej bezpośrednio pod Częścią 1!) === -->
 <script>
   function initAppleTouchIconHD(imgEl) {
@@ -689,7 +664,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     } catch (e) {}
   }
 
-  // Bezpieczne pobieranie klucza AI wyłącznie ze zmiennej z config.js lub localStorage (nigdy na stałe w kodzie!)
+  // Bezpieczne wczytywanie klucza AI wyłącznie z zewnętrznego config.js lub localStorage (nigdy na stałe w kodzie!)
   function getSafeGeminiApiKey() {
     return (window.ENV_GEMINI_API_KEY || localStorage.getItem('TYMON_SAFE_GEMINI_KEY') || '').trim();
   }
@@ -766,6 +741,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     }
     renderKodokanMasterCard(currentAnatomyTab, currentSimStep);
     renderWeeklyPlanView();
+    if (typeof renderCumulativeExamView === 'function') renderCumulativeExamView();
     playSound('exp');
   }
 
@@ -970,7 +946,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
   function buildTechStations(name, mechType) {
     if (mechType === 'osoto') {
       return {
-        st0_warmup: `🖐️ ETAP 0 – WPIĘCIE W KOŁNIERZ POD "${name}" (2 minuty):\nINSTRUKCJA: Stań przed gumą/judogą. Wykonaj 15 szybkich 'Dwuklików': 1. Prawa dłoń chwyta rękaw przy łokciu ➔ 2. Lewa dłoń wpina się wysoko w kołnierz przy szyi rywala (łokieć dociska mostek!).`,
+        st0_warmup: `🖐️ ETAP 0 – WPIĘCIE W KOŁNIERZ POD "${name}" (2 minuty):\nStań przed gumą/judogą. Wykonaj 15 szybkich 'Dwuklików': 1. Prawa dłoń chwyta rękaw przy łokciu ➔ 2. Lewa dłoń wpina się wysoko w kołnierz przy szyi rywala (łokieć dociska mostek!).`,
         st1_legs: `🦵 ETAP 1 – NOGI NA SUCHO PRZY 2 KLAPKACH (3x 12 powt. – ZERO KRZYŻOWANIA NÓG!):\n1. Połóż 2 klapki na szerokość barków.\n2. Dla Lewego wejścia: postaw PRAWĄ stopę PROSTO DO PRZODU po prawej stronie na zewnątrz obok PRAWEGO klapka (LEWEJ stopy rywala!).\n3. Przenieś LEWĄ nogę przodem za ten sam klapek i wytnij ostro w tył jak wahadło!`,
         st2_kuzushi: `🟡 ETAP 2 – ROZPISANE ĆWICZENIE NA GUMACH (3x 15 powt.):\n• ZACZEP GUMY: Na wysokości klatki piersiowej.\n• PRACA RĄK: PRAWĄ dłonią (rękaw) ściągnij gumę do brzucha, a LEWĄ dłonią (kołnierz) wbij po skosie w dół-przód na piętę rywala!`,
         st3_combo: `🌪️ ETAP 3 – POŁĄCZENIE + WARIANT Z ZAWODÓW (4x 10 powt.):\nPostaw stopę podporową prosto obok klapka, ściągnij rękaw i wytnij w jednym tempie!\n🏆 Bokiem z 1 ręką: pociągnij kołnierz w dół, doskocz i wytnij!`,
@@ -1033,6 +1009,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       id, kyuNum, beltBadge, group, diffLevel, mechType,
       groupBadge: group === 'ashi' ? '🦵 Rzut / Podcięcie Nożne' : (group === 'te' ? '✋ Rzut Ręczny' : (group === 'koshi' ? '🌪️ Biodrowy / Poświęcenia' : '🔒 Parter (Ne-waza)')),
       name, ytQueryName,
+      feetL, feetR, kuzushiTxt, gripTxt, tourneyTxt, blockTxt, counterTxt,
       details: {
         feet: () => {
           if (currentStance === 'migi') return "🦵 KROK 1 – DOKŁADNA PRACA NÓG (PRAWA STRONA – ZERO KRZYŻOWANIA!):\n" + feetR;
@@ -1059,7 +1036,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "Na zawodach: zakaz podpierania się sztywną ręką (grozi kontuzją i Hansoku-make!).",
       "Nie wystawiaj łokcia ani prostej dłoni w matę podczas lotu!",
       "Po czystym Ukemi natychmiast wciągnij kolana do brzucha (garda) lub zwiń się w szczelnego Żółwia!"),
-    T("t6_deashi", 6, "ashi", 1, "De-ashi-barai (Wycięcie postępującej stopy – Szybkie Stopy)", "De-ashi-barai Kodokan Judo", "sweep",
+    T("t6_deashi", 6, "ashi", 1, "De-ashi-barai (Wycięcie postępującej stopy)", "De-ashi-barai Kodokan Judo", "sweep",
       "ZERO KRZYŻOWANIA: Podeszwa LEWEJ stopy patrzy w prawo! Krok boczny PRAWĄ nogą, skręć LEWĄ stopę bokiem i zamieć w prawo LEWĄ kostkę rywala zanim postawi ją na macie!",
       "PRAWA STRONA: Podeszwa PRAWEJ stopy patrzy w lewo – zamieć nią w lewo PRAWĄ kostkę rywala!",
       "Kierownica roweru: PRAWA ręka wciska rękaw ostro w prawo-dół (dociąża stopę!), LEWA prowadzi kołnierz!",
@@ -1067,7 +1044,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "Stojąc bokiem z 1 ręką na kołnierzu: zakręć rywalem po łuku, wciśnij kołnierz i zamieć przednią kostkę!",
       "Stój lekko na śródstopiu, ugnij kolano i unieś podcinaną stopę o 5 cm w górę!",
       "TSUBAME-GAESHI (Jaskółczy Zwrot): Przepuść wycinającą stopę i od razu wytnij w drugą stronę!"),
-    T("t6_osoto", 6, "ashi", 1, "O-soto-gari (Duże zewnętrzne podcięcie – Zero Krzyżowania Nóg!)", "O-soto-gari Kodokan Judo", "osoto",
+    T("t6_osoto", 6, "ashi", 1, "O-soto-gari (Duże zewnętrzne podcięcie)", "O-soto-gari Kodokan Judo", "osoto",
       "ZERO KRZYŻOWANIA (LEWE): 1. Krok PRAWĄ stopą PROSTO DO PRZODU po prawej stronie (na zewnątrz obok LEWEJ stopy rywala!) ➔ 2. Przenieś LEWĄ nogę przodem za jego lewe udo ➔ 3. Wytnij LEWĄ nogą LEWĄ nogę rywala ostro w tył!",
       "PRAWE O-SOTO: LEWA stopa idzie PROSTO DO PRZODU po lewej stronie obok PRAWEJ stopy rywala, a PRAWA noga wycina PRAWĄ nogę rywala!",
       "Rękaw do brzucha/biodra, a kołnierz wbija bark i głowę rywala w dół-tył na atakowaną piętę!",
@@ -1083,7 +1060,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "Na zawodach (lewym bokiem): wciśnij kołnierz w dół i od razu wbij przednią lewą nogę między uda rywala!",
       "Odciąż zahaczaną nogę, wycofaj ją w tył i skręć biodra bokiem!",
       "O-UCHI-GAESHI: Przekręć kierownicą rąk w stronę uniesionej nogi rywala!"),
-    T("t6_hizaguruma", 6, "ashi", 2, "Hiza-guruma (Koło wokół kolana – Egzamin 4.5 Kyu!)", "Hiza-guruma Kodokan Judo", "sweep",
+    T("t6_hizaguruma", 6, "ashi", 2, "Hiza-guruma (Koło wokół kolana)", "Hiza-guruma Kodokan Judo", "sweep",
       "ZERO KRZYŻOWANIA: Ciągniesz rękaw PRAWĄ ręką w prawo, stoisz na PRAWEJ nodze, a podeszwę LEWEJ stopy przykładasz do zewnętrznej strony LEWEGO kolana rywala (bez kopania!).",
       "PRAWA STRONA: Ciągniesz rękaw w lewo i przykładasz podeszwę PRAWEJ stopy do PRAWEGO kolana rywala!",
       "Wyciągnij rywala w przód-bok, kręcąc szeroko rękoma jak kierownicą autobusu!",
@@ -1099,7 +1076,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "Na zawodach: w zwarciu wsuń rękę pod pachę na plecy i przekręć wokół biodra!",
       "Obniż biodra i zablokuj pas rywala przedramieniem!",
       "TANI-OTOSHI / USHIRO-GOSHI: Zejdź za plecy obróconego rywala i rzuć w tył!"),
-    T("t6_ogoshi", 6, "koshi", 1, "O-goshi (Duży rzut biodrowy z głębokim przysiadem – Egzamin 4.5 Kyu!)", "O-goshi Kodokan Judo", "rot2",
+    T("t6_ogoshi", 6, "koshi", 1, "O-goshi (Duży rzut biodrowy z głębokim przysiadem)", "O-goshi Kodokan Judo", "rot2",
       "1. Wskok w trójkąt (▲) z obrotem 180° tyłem na DWA mocno ugięte kolana (biodra niżej niż pas rywala!) ➔ 2. Wypchnij biodro ➔ 3. Wyprostuj oba kolana jak winda ze skłonem!",
       "Obrót 180° w drugą stronę na dwa ugięte kolana i wyprost nóg!",
       "Wyciągnij rękaw wysoko w przód-górę, ładując brzuch rywala na swoje plecy.",
@@ -1123,7 +1100,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "Na zawodach: pewniejsze niż zwykłe Kesa-gatame, bo rywal nie wyjdzie na plecy!",
       "Nie pozwól odkleić swojego łokcia od żeber!",
       "Wyrwij łokieć do żeber ➔ wysoki Most (Upa) ➔ Krewetka (Ebi) i kolano pod brzuch!"),
-    T("t6_katagatame", 6, "ne", 2, "Kata-gatame (Trzymanie barkowe – Egzamin 4.5 Kyu!) ⇄ Wyjścia", "Kata-gatame Kodokan Judo", "newaza",
+    T("t6_katagatame", 6, "ne", 2, "Kata-gatame (Trzymanie barkowe) ⇄ Wyjścia", "Kata-gatame Kodokan Judo", "newaza",
       "Jedno kolano wbite ciasno w biodro rywala na macie, druga noga wyprostowana w bok jako podpora!",
       "Kolano przy biodrze, druga noga wyprostowana w bok.",
       "Dociskaj policzkiem i barkiem ramię rywala do jego ucha.",
@@ -1133,7 +1110,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "Uciekaj biodrami w Krewetkę (Ebi) w wolną stronę i wysuń głowę dołem!"),
 
     // ==================== 5 KYU (ŻÓŁTY PAS – 10 TECHNIK) ====================
-    T("t5_kouchi", 5, "ashi", 1, "Kouchi-gari (Małe wewnętrzne podcięcie pięty – Otwieracz!)", "Kouchi-gari Kodokan Judo", "kouchi",
+    T("t5_kouchi", 5, "ashi", 1, "Kouchi-gari (Małe wewnętrzne podcięcie pięty)", "Kouchi-gari Kodokan Judo", "kouchi",
       "ZERO KRZYŻOWANIA: Skręć LEWĄ stopę w 'łyżeczkę' (podeszwą w prawo!) i wytnij od środka piętę LEWEJ nogi rywala w kierunku jego palców!",
       "PRAWA STRONA: Skręć PRAWĄ stopę podeszwą w lewo i wytnij od środka piętę PRAWEJ nogi rywala!",
       "Wciśnij rywala kołnierzem w dół-tył na atakowaną piętę!",
@@ -1157,7 +1134,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "Na zawodach: bardzo stabilny rzut na dwóch nogach!",
       "Niskie Jigotai i zejście z linii ataku!",
       "O-SOTO-GAESHI: Przejęcie inicjatywy i wycięcie nogi podporowej!"),
-    T("t5_ipponseoi", 5, "te", 2, "Ippon-seoi-nage (Rzut przez plecy jednorącz – Egzamin 4.5 Kyu!)", "Ippon-seoi-nage Kodokan Judo", "rot2",
+    T("t5_ipponseoi", 5, "te", 2, "Ippon-seoi-nage (Rzut przez plecy jednorącz)", "Ippon-seoi-nage Kodokan Judo", "rot2",
       "1. LEWA stopa w czubek trójkąta (▲) ➔ 2. PRAWA stopa dokręca obrót o 180° tyłem na DWA mocno ugięte kolana ➔ 3. Wyprost kolan i skłon!",
       "Obrót o 180° w drugą stronę na dwóch ugiętych kolanach i wyprost nóg!",
       "Wyrwij rękaw wysoko w górę (otwierasz pachę!), a w ułamku sekundy wbij drugą rękę głęboko pod pachę!",
@@ -1214,23 +1191,23 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "Wbij podbródek i chroń pas!",
       "WYJŚCIE: Wysoki Most ze skrętem przez jeden bark i zarzucenie nóg!"),
 
-    // ==================== 4.5 KYU (CEL TYMKA W MOSiR BOCHNIA – 8 TECHNIK) ====================
-    T("t45_tsurigoshi", 4.5, "koshi", 2, "Tsuri-goshi (Rzut biodrowy z chwytem za pas – Obowiązkowy na 4.5 Kyu!)", "Tsuri-goshi Kodokan Judo", "rot2",
+    // ==================== 4.5 KYU (ŻÓŁTO-POMARAŃCZOWY PAS – 8 TECHNIK) ====================
+    T("t45_tsurigoshi", 4.5, "koshi", 2, "Tsuri-goshi (Rzut biodrowy z chwytem za pas na plecach)", "Tsuri-goshi Kodokan Judo", "rot2",
       "1. Wskok w trójkąt (▲) z obrotem 180° tyłem na DWA mocno ugięte kolana (biodra wyraźnie niżej niż pas rywala!) ➔ 2. Naciągnij go za pas na swoje biodro ➔ 3. Wyprostuj nogi i zrób skłon!",
-      "PRAWA STRONA: Obrót o 180° w lewo na dwa ugięte kolana, naciągnięcie prawą ręką za pas (pod pachą/nad ramieniem) i winda z nóg!",
-      "Pociągnij rękaw wysoko w przód-górę, a ręką trzymającą pas ('tsuri' – łowienie/unoszenie) podciągnij biodra rywala na swoje plecy!",
-      "Jedna dłoń kontroluje rękaw przy łokciu, druga wsuwa się pod pachę (O-tsuri-goshi: nad ramieniem) i chwyta ciasno PAS (Obi) na plecach!",
-      "🏆 NA ZAWODACH: Potężny rzut w zwarciu, gdy rywal zgina się w pół – łapiesz pas na plecach, schodzisz nisko kolanami i wynosisz!",
+      "PRAWA STRONA: Obrót o 180° w lewo na dwa ugięte kolana, naciągnięcie prawą ręką za pas i winda z nóg!",
+      "Pociągnij rękaw wysoko w przód-górę, a ręką trzymającą pas ('tsuri') podciągnij biodra rywala na swoje plecy!",
+      "Jedna dłoń kontroluje rękaw przy łokciu, druga wsuwa się pod pachę (lub nad ramieniem) i chwyta ciasno PAS (Obi) na plecach!",
+      "🏆 NA ZAWODACH: Potężny rzut w zwarciu, gdy rywal zgina się w pół!",
       "Zejdź na ugiętych kolanach niżej niż atakujący i zablokuj biodro przedramieniem!",
       "UTSURI-GOSHI / TANI-OTOSHI: Zablokuj wejście niskim biodrem, przejdź na bok i skontruj w tył!"),
-    T("t45_munegatame", 4.5, "ne", 1, "Mune-gatame (Trzymanie klatką piersiową – Obowiązkowe na 4.5 Kyu!) ⇄ Wyjścia", "Mune-gatame Judo Osaekomi", "newaza",
+    T("t45_munegatame", 4.5, "ne", 1, "Mune-gatame (Trzymanie klatką piersiową) ⇄ Wyjścia", "Mune-gatame Judo Osaekomi", "newaza",
       "Jedno kolano wbij ciasno pod pachę/bark rywala, a drugą nogę odstaw szeroko w tył-bok na palcach dla maksymalnego docisku klatki!",
       "Symetryczna szeroka baza nóg z drugiej strony tułowia rywala.",
-      "Rozpłaszcz swoją KLATKĘ PIERSIOWĄ ('mune') ciężko na mostku i bliższym barku rywala; broda nisko, zero wolnej przestrzeni!",
-      "Z boku pod kątem 90°: bliższe ramię rywala zamknij pod swoją pachą, a drugą ręką chwyć judogę/pas za jego dalszym barkiem lub zepnij dłonie!",
-      "🏆 NA ZAWODACH: Błyskawiczne trzymanie boczne bez konieczności przekładania ręki pod szyją rywala!",
+      "Rozpłaszcz swoją KLATKĘ PIERSIOWĄ ('mune') ciężko na mostku i bliższym barku rywala; broda nisko!",
+      "Z boku pod kątem 90°: bliższe ramię rywala zamknij pod swoją pachą, a drugą ręką chwyć judogę/pas za jego dalszym barkiem!",
+      "🏆 NA ZAWODACH: Błyskawiczne trzymanie boczne bez przekładania ręki pod szyją!",
       "Trzymaj łokcie ciasno przy żebrach i wstawiaj kolano w biodro rywala!",
-      "WYJŚCIE: Złap pas rywala, wykonaj eksplozywny Most (Upa) w jego stronę, a gdy skontruje ciężarem – ucieknij w Krewetkę (Ebi) i wsuń kolano!"),
+      "WYJŚCIE: Złap pas rywala, zrób wysoki Most (Upa) w jego stronę, a gdy skontruje – ucieknij w Krewetkę (Ebi) i wsuń kolano!"),
     T("t45_sasae", 4.5, "ashi", 2, "Sasae-tsuri-komi-ashi (Blokada stopy przyciąganego rywala)", "Sasae-tsuri-komi-ashi Kodokan Judo", "sweep",
       "ZERO KRZYŻOWANIA: Ciągniesz rękaw PRAWĄ ręką w prawo-dół, stoisz na PRAWEJ nodze i przykładasz podeszwę LEWEJ stopy do LEWEJ kostki rywala!",
       "PRAWA STRONA: Ciągniesz rękaw w lewo i blokujesz PRAWĄ stopą PRAWĄ kostkę rywala!",
@@ -1255,7 +1232,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "🏆 KONTRA NA KARK: Gdy rywal wiesza się na karku – wkręć się pod niego w Seoi-otoshi!",
       "Cofnięcie bioder i wbicie dłoni w plecy rywala!",
       "ATAK NA ŻÓŁWIA: Gdy rywal upadnie przed Tobą na kolana – w 1s obróć go za dalszy łokieć!"),
-    T("t45_haraigoshi", 4.5, "koshi", 2, "Harai-goshi (Zamiatający rzut biodrowy po zewnętrznej stronie uda!)", "Harai-goshi Kodokan Judo", "rot1",
+    T("t45_haraigoshi", 4.5, "koshi", 2, "Harai-goshi (Zamiatający rzut biodrowy po zewnętrznej stronie uda)", "Harai-goshi Kodokan Judo", "rot1",
       "PO OBROCIE 180°: 1. LEWA stopa w czubek trójkąta (▲) ➔ 2. PRAWA stopa staje jako OŚ OBROTU ➔ 3. Głowa do kolana, a prosta LEWA noga zamiata po ZEWNĘTRZNEJ stronie LEWEGO uda rywala!",
       "PRAWA STRONA: Po obrocie na LEWEJ nodze prosta PRAWA noga zamiata po zewnętrznej stronie PRAWEGO uda rywala!",
       "Rękaw ciągnie wysoko do ucha ('zegarek'), klejąc rywala do pleców!",
@@ -1263,7 +1240,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "🏆 NA ZAWODACH: Gdy rywal zablokuje Uchi-matę między udami – przesuń nogę na zewnątrz uda w Harai-goshi!",
       "Zablokuj biodro dłonią i ugnij kolana!",
       "UTSURI-GOSHI / TANI-OTOSHI: Przejście za biodro i rzut w tył!"),
-    T("t45_tateshiho", 4.5, "ne", 1, "Tate-shiho-gatame & Kuzure-tate-shiho (Trzymanie dosiadem) ⇄ Wyjście!", "Tate-shiho-gatame Kodokan Judo", "newaza",
+    T("t45_tateshiho", 4.5, "ne", 1, "Tate-shiho-gatame & Kuzure-tate-shiho (Trzymanie dosiadem) ⇄ Wyjście", "Tate-shiho-gatame Kodokan Judo", "newaza",
       "Kolana ściskają boki rywala, a stopy są zahaczone ciasno pod jego udami!",
       "Symetryczny dosiad w parterze.",
       "Rozpłaszcz klatkę nisko, policzek przy głowie rywala i unieś jego łokieć.",
@@ -1281,14 +1258,14 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "KONTRA: Zaciśnij głęboko włożoną rękę rywala swoim łokciem i zroluj go pod siebie!"),
 
     // ==================== 4 KYU (POMARAŃCZOWY PAS – 6 TECHNIK) ====================
-    T("t4_tomoenage", 4, "koshi", 3, "Tomoe-nage (Rzut poświęcenia po łuku przez głowę – Egzamin 4 Kyu!)", "Tomoe-nage Kodokan Judo", "rot2",
+    T("t4_tomoenage", 4, "koshi", 3, "Tomoe-nage (Rzut poświęcenia po łuku przez głowę)", "Tomoe-nage Kodokan Judo", "rot2",
       "1. Wkroczenie PRAWĄ stopą głęboko między stopy rywala ➔ 2. Miękkie zejście pośladkami przy własnej pięcie na matę ➔ 3. Przyłożenie podeszwy LEWEJ stopy na podbrzusze/pas rywala i wyprost nogi po łuku za swoją głowę!",
       "PRAWA STRONA: Wkroczenie LEWĄ stopą między stopy i wyrzut PRAWĄ stopą przyłożoną do pasa rywala!",
       "Wyciągnij rywala mocno rękoma w przód-górę nad siebie, a kładąc się na plecy prowadź rękawy za swoją głowę jak koło!",
-      "Pewny chwyt za oba rękawy lub kołnierz i rękaw (nigdy nie puszczaj uchwytu, żeby od razu przejść do Tate-shiho-gatame!).",
-      "🏆 NA ZAWODACH: Świetny na zgiętego w pół, pchającego w przód przeciwnika – po przerzucie natychmiast przewiń się na górę do dosiadu!",
+      "Pewny chwyt za oba rękawy lub kołnierz i rękaw (nie puszczaj uchwytu, żeby od razu przejść do dosiadu!).",
+      "🏆 NA ZAWODACH: Świetny na zgiętego w pół, pchającego w przód przeciwnika!",
       "Ugnij kolana, obniż biodra i odejdź krokiem w bok z linii stopy!",
-      "PRZEJŚCIE DO OSAEKOMI: Jeśli rzucający siądzie za daleko – zbij jego uniesioną nogę w bok i wskocz w Yoko-shiho-gatame!"),
+      "PRZEJŚCIE DO OSAEKOMI: Zbij uniesioną nogę w bok i wskocz w Yoko-shiho-gatame!"),
     T("t4_osotoguruma", 4, "ashi", 2, "O-soto-guruma (Duże koło przez obie nogi rywala)", "O-soto-guruma Kodokan Judo", "osoto",
       "ZERO KRZYŻOWANIA: Krok PRAWĄ nogą prosto po prawej stronie obok LEWEJ stopy rywala, a prosta LEWA noga przechodzi za OBIE nogi rywala jak szlaban!",
       "PRAWA STRONA: Krok LEWĄ nogą po lewej stronie obok PRAWEJ stopy rywala i wycięcie obu nóg PRAWĄ nogą!",
@@ -1297,7 +1274,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "Na zawodach: przedłużenie O-soto-gari, gdy rywal cofa pierwszą nogę!",
       "Niskie Jigotai i wypchnięcie bioder!",
       "O-SOTO-GAESHI: Skontrowanie tym samym rzutem!"),
-    T("t4_okuriashi", 4, "ashi", 3, "Okuri-ashi-barai (Podcięcie obu stóp w ruchu bocznym – Egzamin 4.5 / 4 Kyu!)", "Okuri-ashi-barai Kodokan Judo", "sweep",
+    T("t4_okuriashi", 4, "ashi", 3, "Okuri-ashi-barai (Podcięcie obu stóp w ruchu bocznym)", "Okuri-ashi-barai Kodokan Judo", "sweep",
       "ZERO KRZYŻOWANIA: Gdy rywal dostawia lewą stopę do prawej, Twoja LEWA stopa (podeszwą w prawo!) uderza w jego LEWĄ kostkę i zmiata obie stopy!",
       "PRAWA STRONA: PRAWA stopa uderza podeszwą w lewo w PRAWĄ kostkę rywala!",
       "Chodź krokiem Tsugi-ashi bez krzyżowania stóp i poderwij rękoma jego barki jak falę!",
@@ -1330,8 +1307,8 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "Schowaj brodę i wsuń kolano do gardy!",
       "Zamknij atakującego od góry rywala w gardzie nogami!"),
 
-    // ==================== 3.5 KYU (Z UCHI-MATĄ – 6 TECHNIK) ====================
-    T("t35_uchimata", 3.5, "ashi", 3, "🔥 UCHI-MATA (Wewnętrzne podcięcie udem – Koronny Rzut & Egzamin 4 Kyu!)", "Uchi-mata Kodokan Judo", "rot1",
+    // ==================== 3.5 KYU (POMARAŃCZOWO-ZIELONY – 6 TECHNIK) ====================
+    T("t35_uchimata", 3.5, "ashi", 3, "Uchi-mata (Wewnętrzne podcięcie udem – Koronny Rzut Tymka!)", "Uchi-mata Kodokan Judo", "rot1",
       "KLASYCZNA LEWA (OBRÓT 180° W PRAWO): 1. LEWA stopa w czubek trójkąta (▲) ➔ 2. PRAWA stopa staje jako OŚ OBROTU ➔ 3. Głowa nurkuje do kolana, a prosta LEWA noga strzela w górę między udami rywala!",
       "KLASYCZNA PRAWA (OBRÓT 180° W LEWO): Stoisz na LEWEJ nodze, a PRAWA noga strzela w sufit między udami rywala!",
       "Ręka z rękawem ciągnie wysoko do ucha ('zegarek'!), a kołnierz podbija w górę!",
@@ -1339,7 +1316,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "🏆 WARIANT Z ZAWODÓW (lewym bokiem z 1 ręką): pociągnij lewy kołnierz do LEWEGO ucha, prawą rękę wbij pod pachę i wejdź na prawą nogę!",
       "🛡️ OBRONA: Ugnij kolana, wbij dłoń w biodro i zejdź o pół kroku w bok!",
       "⚡ KONTRA (UCHI-MATA-SUKASHI / TE-GURUMA): Przepuść nogę w powietrzu i przekręć kierownicą rąk!"),
-    T("t35_tsubame", 3.5, "ashi", 2, "Tsubame-gaeshi (Jaskółczy Zwrot – Kontra stopą na podcięcie!)", "Tsubame-gaeshi Kodokan Judo", "sweep",
+    T("t35_tsubame", 3.5, "ashi", 2, "Tsubame-gaeshi (Jaskółczy Zwrot – Kontra stopą na podcięcie)", "Tsubame-gaeshi Kodokan Judo", "sweep",
       "1. Unieś atakowaną stopę o 5 cm nad matę ➔ 2. Natychmiast wytnij jego nogę atakującą podeszwą swojej stopy w drugą stronę!",
       "Symetryczny unik stopą w górę i wycięcie powrotne!",
       "Przekręć kierownicą rąk w przeciwną stronę!",
@@ -1371,7 +1348,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "🏆 NA ZAWODACH: Kontra nr 1 na płytkie wejście w Uchi-matę, Harai-goshi lub O-goshi!",
       "Nie wchodź w rzuty z daleka bez wychylenia!",
       "Potężna kontra wynosząca!"),
-    T("t35_ushirokesa", 3.5, "ne", 2, "Ushiro-kesa-gatame (Odwrotne trzymanie twarzą do nóg – Egzamin 4 Kyu!) ⇄ Wyjścia", "Ushiro-kesa-gatame Kodokan Judo", "newaza",
+    T("t35_ushirokesa", 3.5, "ne", 2, "Ushiro-kesa-gatame (Odwrotne trzymanie twarzą do nóg) ⇄ Wyjścia", "Ushiro-kesa-gatame Kodokan Judo", "newaza",
       "Szeroka baza nóg jak cyrkiel i chód pająka stopami po macie!",
       "Symetryczna praca nóg.",
       "Docisk barku rywala do maty i kontrola bioder.",
@@ -1405,7 +1382,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       "🏆 NA ZAWODACH: Błyskawiczna kontra ręczna na nietrafiony atak rywala!",
       "Krok podporowy w tył!",
       "O-UCHI-GARI / TAI-OTOSHI: Wejście w rzut przedni!"),
-    T("t3_sodetsurikomi", 3, "koshi", 3, "Sode-tsuri-komi-goshi (Rzut trzymając za OBA RĘKAWY – 4 / 3 Kyu!)", "Sode-tsuri-komi-goshi Kodokan Judo", "rot2",
+    T("t3_sodetsurikomi", 3, "koshi", 3, "Sode-tsuri-komi-goshi (Rzut biodrowy trzymając za OBA RĘKAWY)", "Sode-tsuri-komi-goshi Kodokan Judo", "rot2",
       "Wskok w trójkąt (▲) z obrotem 180° na dwa ugięte kolana tyłem do rywala ➔ wyprost nóg!",
       "Działa w lewo i w prawo bez zmiany chwytu!",
       "Jedna ręka wypycha rękaw rywala wysoko nad jego głowę, druga ciągnie w dół!",
@@ -1438,8 +1415,447 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     { cat: 'side', techLink: 't5_moroteseoi', title: "⚡ 4 ZŁOTE KOMBINACJE TURNIEJOWE (Renraku-waza)!", desc: "1. Kouchi-gari ➔ Uchi-mata / Morote-seoi!\n2. Ippon-seoi ➔ Kouchi-gari / O-uchi-gari!\n3. De-ashi-barai ➔ O-soto-gari / Tai-otoshi!\n4. Seoi-otoshi ➔ Obracanie Żółwia za dalszy łokieć!" }
   ];
   // === KONIEC CZĘŚCI 2 Z 3 (Wklej poniżej Część 3 z 3!) ===
-  // === POCZĄTEK CZĘŚCI 3 Z 3 (Wklej na samym dole pliku index.html!) ===
+  // === POCZĄTEK CZĘŚCI 3 Z 3 (Wklej bezpośrednio pod Częścią 2 na samym dole pliku index.html!) ===
 
+  /*************************************************************************
+   * 1. NOWY SKUMULOWANY SILNIK EGZAMINACYJNY (OD BIAŁEGO PASA + AKORDEON)
+   *************************************************************************/
+  const EXAM_BELT_META = {
+    6: {
+      heading: "⚪ Pełna Lista na 6 Kyu (Biały Pas – Fundamenty Judo)",
+      sub: "Zakres: etykieta Rei-ho, postawy, poruszanie bez krzyżowania nóg, 4 pady Ukemi, podstawowe rzuty i trzymania • Sprawność: 4 × 10 powtórzeń."
+    },
+    5: {
+      heading: "🟡 Pełna Lista Skumulowana: od 6 Kyu (Biały) do 5 Kyu (Żółty Pas)",
+      sub: "Zakres: cały materiał z 6 Kyu + nowe rzuty i trzymania na 5 Kyu (pokazywane na LEWĄ i PRAWĄ stronę w ruchu) • Sprawność: 4 × 15 powtórzeń."
+    },
+    4.5: {
+      heading: "🟡🟠 Pełna Lista Skumulowana: od 6 Kyu (Biały) do 4.5 Kyu (Żółto-Pomarańczowy – Cel Tymka!)",
+      sub: "Komisja PZJudo / MOSiR Bochnia + Młody Judoka: wszystko od Białego i Żółtego Pasa + nowe wymagania na 4.5 Kyu (Tsuri-goshi, Okuri-ashi-barai, Mune-gatame, Żółw) • Sprawność: 4 × 20 powtórzeń + starty turniejowe."
+    },
+    4: {
+      heading: "🟠 Pełna Lista Skumulowana: od 6 Kyu (Biały) do 4 Kyu (Pomarańczowy Pas)",
+      sub: "Pełny program 6 + 5 + 4.5 + 4 Kyu (w tym Tomoe-nage, O-soto-guruma, Harai-tsuri-komi-ashi, obracanie Żółwia od głowy) • Sprawność: 4 × 30 powtórzeń."
+    },
+    3.5: {
+      heading: "🟠🟢 Pełna Lista Skumulowana: od 6 Kyu (Biały) do 3.5 Kyu (Pomarańczowo-Zielony + Uchi-mata!)",
+      sub: "Pełny program od Białego Pasa + Uchi-mata, Ushiro-kesa-gatame oraz oficjalne kontry (Tsubame-gaeshi, O-uchi-gaeshi, Uchi-mata-sukashi, Te-guruma) • Sprawność: 4 × 35 powtórzeń."
+    },
+    3: {
+      heading: "🟢 Pełna Lista Skumulowana: od 6 Kyu (Biały) do 3 Kyu (Pełny Zielony Pas – Wszystkie 44 Techniki!)",
+      sub: "Kompletny program od Białego do Zielonego Pasa (w tym Sode-tsuri-komi-goshi, Ashi-guruma, Hane-goshi, Ko-uchi-makikomi, Sumi-otoshi) • Sprawność: 4 × 40 powtórzeń."
+    }
+  };
+
+  // Etykieta, poruszanie i podstawy (obowiązują od 6 Kyu na każdym wyższym egzaminie)
+  const EXAM_FOUNDATION_ITEMS = [
+    {
+      id: "fnd_reiho", kyuNum: 6, title: "Etykieta Dojo (Rei-ho): ukłony Tachi-rei, Za-rei i wiązanie pasa Obi",
+      ytQuery: "Kodokan Judo Reiho etiquette Za-rei Tachi-rei", techId: null,
+      desc: "CO MUSI UMIEĆ TYMEK:\n• Ukłon przy wejściu i zejściu z maty (Tatami) przodem do Joseki.\n• Tachi-rei (ukłon w stójce): pięty złączone, dłonie wzdłuż ud, spokojny skłon tułowia ok. 30°.\n• Za-rei (ukłon w klęku Seiza): klękamy NAJPIERW LEWYM kolanem, potem prawym; palce stóp złączone, dłonie przed kolanami palcami lekko do środka. Wstajemy odwrotnie: NAJPIERW PRAWA noga, potem lewa!\n• Samodzielne, równe zawiązanie pasa Obi na płaski węzeł i czysta judoga."
+    },
+    {
+      id: "fnd_shintai", kyuNum: 6, title: "Postawy (Shizen-tai, Jigo-tai), kroki (Ayumi-ashi, Tsugi-ashi) i Tai-sabaki",
+      ytQuery: "Kodokan Judo Shintai Tai sabaki Tsugi ashi", techId: null,
+      desc: "CO MUSI POKAZAĆ NA MACIE:\n• Shizen-tai (postawa naturalna: prawa Migi i lewa Hidari) oraz Jigo-tai (niska postawa obronna na ugiętych kolanach).\n• Ayumi-ashi (krok przestawny) oraz Tsugi-ashi (krok dostawny – tylna stopa goni przednią BEZ KRZYŻOWANIA NÓG!).\n• Tai-sabaki: obroty ciała o 90° i 180° na śródstopiu z zachowaniem równowagi."
+    },
+    {
+      id: "fnd_kuzushi8", kyuNum: 6, title: "Happo-no-kuzushi (8 kierunków wychyleń z równowagi) + uchwyt Kumi-kata",
+      ytQuery: "Happo no kuzushi Kodokan Judo", techId: null,
+      desc: "CO MUSI WIEDZIEĆ I POKAZAĆ:\n• Prawidłowy chwyt podstawowy Kumi-kata: jedna dłoń trzyma rękaw przy łokciu (Hikite), druga kołnierz przy obojczyku (Tsurite).\n• Pokazanie wychylenia partnera na śródstopie lub pięty w 8 kierunkach: przód, tył, lewo, prawo oraz 4 skosy."
+    },
+    {
+      id: "fnd_ukemi4", kyuNum: 6, title: "Ukemi-waza (Wszystkie 4 Pady: w tył, w bok L/P, w przód i przewrót Zempo-kaiten)",
+      ytQuery: "Kodokan Judo Ukemi breakfalls official", techId: "t6_ukemi",
+      desc: "ŻELAZNE ZASADY BEZPIECZEŃSTWA:\n• Broda zawsze przyklejona ciasno do mostka (głowa nigdy nie uderza o matę!).\n• Ushiro/Koho-ukemi (pad w tył), Yoko-ukemi (pad w bok na lewą i prawą stronę bez krzyżowania nóg), Mae-ukemi (pad w przód na przedramiona).\n• Zempo-kaiten-ukemi (przewrót judocki przez lewy i prawy bark z wykończeniem w Yoko-ukemi – zakaz podpierania się sztywną ręką!)."
+    }
+  ];
+
+  // Testy sprawnościowe dopasowane do wybranego pasa
+  function getFitnessItemsForBelt(targetBelt) {
+    const reps = targetBelt === 6 ? 10 : (targetBelt === 5 ? 15 : (targetBelt === 4.5 ? 20 : (targetBelt === 4 ? 30 : (targetBelt === 3.5 ? 35 : 40))));
+    const items = [
+      {
+        id: `fit_push_${targetBelt}`, kyuNum: targetBelt,
+        title: `Siła ramion: ${reps} czystych pompek w pełnym zakresie ruchu`,
+        ytQuery: "Judo push ups training kids technique", techId: null,
+        desc: `NORMA NA PAS ${targetBelt} KYU: ${reps} powtórzeń.\n• Tułów prosty jak deska (biodra nie opadają na matę ani nie sterczą w górę).\n• Klatka piersiowa schodzi nisko nad matę i pełny wyprost łokci w górze.`
+      },
+      {
+        id: `fit_abs_${targetBelt}`, kyuNum: targetBelt,
+        title: `Siła brzucha (Core): ${reps} brzuszków / spięć judockich`,
+        ytQuery: "Judo core exercises sit ups kids", techId: null,
+        desc: `NORMA NA PAS ${targetBelt} KYU: ${reps} powtórzeń.\n• Płynne spięcia brzucha bez szarpania karku dłońmi.`
+      },
+      {
+        id: `fit_squat_${targetBelt}`, kyuNum: targetBelt,
+        title: `Siła nóg pod rzuty: ${reps} pełnych przysiadów`,
+        ytQuery: "Bodyweight squat proper form judo", techId: null,
+        desc: `NORMA NA PAS ${targetBelt} KYU: ${reps} powtórzeń.\n• Całe stopy przyklejone do maty (pięty nie odrywają się!), plecy proste, biodra schodzą poniżej linii kolan.`
+      },
+      {
+        id: `fit_bridge_${targetBelt}`, kyuNum: targetBelt,
+        title: `Parter i ucieczki: ${reps} mostków zapaśniczych na barkach (Upa)`,
+        ytQuery: "Judo bridging drills osaekomi escape", techId: null,
+        desc: `NORMA NA PAS ${targetBelt} KYU: ${reps} powtórzeń.\n• Pięty wbite blisko pośladków, wysokie wypchnięcie bioder w górę ze skrętem na przemian przez lewy i prawy bark (podstawa wyjść z trzymań!).`
+      }
+    ];
+    if (targetBelt <= 4.5) {
+      items.push({
+        id: `fit_formal_${targetBelt}`, kyuNum: targetBelt,
+        title: "Wymogi formalne (MOSiR Bochnia / PZJudo): staż treningowy i starty w zawodach",
+        ytQuery: null, techId: null,
+        desc: "SPRAWDŹ PRZED EGZAMINEM:\n• Wymagany staż od poprzedniego stopnia oraz udokumentowane starty turniejowe (np. Salt Cup / ligi dziecięce zgodnie z komunikatem trenera w klubie).\n• Opłacona składka / licencja i zgoda trenera prowadzącego na przystąpienie do egzaminu."
+      });
+    }
+    return items;
+  }
+
+  // Pełna lista pytań i słownictwa teoretycznego (skumulowana od 6 Kyu)
+  const EXAM_THEORY_CUMULATIVE = [
+    {
+      id: "th_kano", kyuNum: 6, title: "Twórca, rok powstania Judo, szkoła Kodokan i znaczenie słowa JUDO",
+      ytQuery: "Kodokan Judo history Jigoro Kano",
+      desc: "WZORCOWA ODPOWIEDŹ:\n• Twórcą Judo jest prof. Jigoro Kano.\n• Założył pierwszą szkołę Judo – KODOKAN w Tokio w 1882 roku.\n• Słowo JUDO oznacza „Łagodną Drogę” (Ju – łagodność / ustępliwość, Do – droga / zasada)."
+    },
+    {
+      id: "th_komendy", kyuNum: 6, title: "Komendy sędziowskie: Hajime, Matte, Sore-made, Osaekomi, Toketa, Sono-mama, Yoshi",
+      ytQuery: "IJF Judo referee signals and commands",
+      desc: "WZORCOWA ODPOWIEDŹ:\n• Hajime – naprzód / początek walki\n• Matte – przerwać walkę i wrócić na miejsce startu\n• Sore-made – koniec walki\n• Osaekomi – początek trzymania w parterze\n• Toketa – przerwanie trzymania (ucieczka)\n• Sono-mama – bezruch w parterze (nie wolno zmieniać chwytu)\n• Yoshi – wznowienie walki po Sono-mama"
+    },
+    {
+      id: "th_liczebniki", kyuNum: 6, title: "Liczebniki japońskie od 1 do 10 (Ichi ... Ju) oraz części stroju Judogi",
+      ytQuery: "Japanese numbers 1 to 10 pronunciation martial arts",
+      desc: "WZORCOWA ODPOWIEDŹ:\n• Liczebniki 1–10: 1 – Ichi, 2 – Ni, 3 – San, 4 – Shi (Yon), 5 – Go, 6 – Roku, 7 – Shichi (Nana), 8 – Hachi, 9 – Ku (Kyu), 10 – Ju.\n• Strój to JUDOGI: bluza – Uwagi, spodnie – Zubon, pas – Obi, kołnierz – Eri, rękaw – Sode.\n• Sala treningowa – Dojo, mata – Tatami, miejsce honorowe – Joseki."
+    },
+    {
+      id: "th_zasady", kyuNum: 5, title: "Główne zasady Judo (Seiryoku-zenyo, Jita-kyoei, Ju-yoku-go-o-seisu)",
+      ytQuery: "Principles of Judo Seiryoku Zenyo Jita Kyoei Kodokan",
+      desc: "WZORCOWA ODPOWIEDŹ:\n• Seiryoku-zenyo – maksimum skuteczności przy minimum wysiłku.\n• Jita-kyoei – wzajemna pomoc i korzyść dla wspólnego rozwoju.\n• Ju-yoku-go-o-seisu – ustąp, aby zwyciężyć (łagodność pokonuje siłę)."
+    },
+    {
+      id: "th_fazy", kyuNum: 5, title: "4 fazy rzutu (Kumi-kata, Kuzushi, Tsukuri, Kake) oraz role Tori / Uke i Tsurite / Hikite",
+      ytQuery: "Kuzushi Tsukuri Kake Kodokan Judo",
+      desc: "WZORCOWA ODPOWIEDŹ:\n• 4 fazy rzutu: 1. Kumi-kata (uchwyt), 2. Kuzushi (wychylenie), 3. Tsukuri (wejście pod rzut), 4. Kake (wykonanie rzutu).\n• Tori – zawodnik wykonujący rzut; Uke – partner przyjmujący rzut.\n• Hikite – ręka ciągnąca za rękaw; Tsurite – ręka unosząca/prowadząca na kołnierzu."
+    },
+    {
+      id: "th_punktacja", kyuNum: 4.5, title: "Punktacja walki, czasy trzymań (Ippon, Waza-ari) oraz kary (Shido, Hansoku-make)",
+      ytQuery: "Judo rules scoring Ippon Waza ari Shido explained",
+      desc: "WZORCOWA ODPOWIEDŹ:\n• Ippon – pełny punkt kończący walkę przed czasem (dynamiczny rzut na całe plecy lub 20 sekund trzymania Osaekomi).\n• Waza-ari – pół punktu (rzut na bok/część pleców lub 10–19 sekund trzymania; dwa Waza-ari dają zwycięstwo Waza-ari-awasete-ippon).\n• Shido – kara za drobne przewinienie (np. pasywność, wyjście za matę); 3 kary Shido oznaczają dyskwalifikację (Hansoku-make).\n• Zakaz chwytania rękoma poniżej pasa (za nogi/spodnie) w stójce oraz zakaz podpierania się sztywną ręką przy padaniu!"
+    },
+    {
+      id: "th_podzial", kyuNum: 4, title: "Podział technik Kodokan Judo (Nage-waza, Katame-waza, Renraku-waza, Kaeshi-waza)",
+      ytQuery: "Classification of Judo techniques Kodokan",
+      desc: "WZORCOWA ODPOWIEDŹ:\n• Nage-waza (rzuty): dzielą się na Tachi-waza (w stójce: Te-waza ręczne, Koshi-waza biodrowe, Ashi-waza nożne) oraz Sutemi-waza (rzuty poświęcenia, np. Tomoe-nage).\n• Katame-waza (techniki kontroli w parterze): Osaekomi-waza (trzymania), a na starszych stopniach dźwignie i duszenia.\n• Renraku-waza – kombinacje rzutów; Kaeshi-waza – kontrataki."
+    }
+  ];
+
+  let activeExamBelt = parseFloat(localStorage.getItem('tymon_exam_belt_v290')) || 4.5;
+  let examFilterMode = 'all'; // 'all' | 'todo'
+  let examDoneMap = JSON.parse(localStorage.getItem('tymon_exam_done_v290') || '{}');
+  const openExamDrawers = new Set();
+  let allExamDrawersExpanded = false;
+  let examActionLookup = {};
+
+  function getBeltTagClass(kyuNum) {
+    if (kyuNum === 6) return 'tag-k6';
+    if (kyuNum === 5) return 'tag-k5';
+    if (kyuNum === 4.5) return 'tag-k45';
+    if (kyuNum === 4) return 'tag-k4';
+    if (kyuNum === 3.5) return 'tag-k35';
+    return 'tag-k3';
+  }
+
+  function getShortBeltTagText(kyuNum) {
+    if (kyuNum === 6) return '6 Kyu • Biały';
+    if (kyuNum === 5) return '5 Kyu • Żółty';
+    if (kyuNum === 4.5) return '4.5 Kyu • Żółto-Pom.';
+    if (kyuNum === 4) return '4 Kyu • Pomarańcz.';
+    if (kyuNum === 3.5) return '3.5 Kyu • Pom.-Ziel.';
+    return '3 Kyu • Zielony';
+  }
+
+  function buildCumulativeExamModel(targetBelt) {
+    // 1. Etykieta i Pady (od 6 Kyu)
+    const foundations = EXAM_FOUNDATION_ITEMS.map(f => ({
+      uid: f.id, kyuNum: f.kyuNum, title: f.title, dualSides: false,
+      desc: f.desc, ytQuery: f.ytQuery, ytCounterQuery: null, techId: f.techId
+    }));
+
+    // 2. Wszystkie rzuty w stójce od 6 Kyu do wybranego pasa (posortowane od 6 Kyu wzwyż!)
+    const throws = KODOKAN_CURRICULUM
+      .filter(t => t.group !== 'ne' && t.kyuNum >= targetBelt)
+      .sort((a, b) => b.kyuNum - a.kyuNum)
+      .map(t => ({
+        uid: 'ex_th_' + t.id,
+        kyuNum: t.kyuNum,
+        title: `${t.name} (${t.groupBadge.replace(/^[^\s]+\s/, '')})`,
+        dualSides: true,
+        desc: `🦵 LEWA STRONA (Bez krzyżowania nóg):\n${t.feetL}\n\n⚡ PRAWA STRONA (Wymagana na egzaminie):\n${t.feetR}\n\n🟡 WYCHYLENIE (Kuzushi) & UCHWYT:\n${t.kuzushiTxt}\n• Uchwyt: ${t.gripTxt}\n\n🛡️ OBRONA & KONTRA:\n• Blok: ${t.blockTxt}\n• Kontra: ${t.counterTxt}`,
+        ytQuery: t.ytQueryName + " official",
+        ytCounterQuery: t.ytQueryName.replace("Kodokan Judo", "") + " counter defense judo",
+        techId: t.id
+      }));
+
+    // 3. Parter: trzymania, wyjścia i obracanie Żółwia od 6 Kyu do wybranego pasa (bez duplikatu Ukemi)
+    const newaza = KODOKAN_CURRICULUM
+      .filter(t => t.group === 'ne' && t.id !== 't6_ukemi' && t.kyuNum >= targetBelt)
+      .sort((a, b) => b.kyuNum - a.kyuNum)
+      .map(t => ({
+        uid: 'ex_ne_' + t.id,
+        kyuNum: t.kyuNum,
+        title: t.name,
+        dualSides: false,
+        desc: `🔒 KONTROLA Z GÓRY (Baza i docisk):\n${t.feetL}\n• Docisk: ${t.kuzushiTxt}\n• Uchwyt: ${t.gripTxt}\n\n⚡ WYJŚCIE Z DOŁU / KONTRA (Obowiązkowe na egzaminie!):\n${t.counterTxt}`,
+        ytQuery: t.ytQueryName + " official",
+        ytCounterQuery: t.ytQueryName.replace("Kodokan Judo", "") + " escape judo",
+        techId: t.id
+      }));
+
+    // 4. Sprawność i wymogi formalne pod wybrany pas
+    const fitness = getFitnessItemsForBelt(targetBelt).map(f => ({
+      uid: f.id, kyuNum: f.kyuNum, title: f.title, dualSides: false,
+      desc: f.desc, ytQuery: f.ytQuery, ytCounterQuery: null, techId: f.techId
+    }));
+
+    // 5. Teoria skumulowana od 6 Kyu do wybranego pasa
+    const theory = EXAM_THEORY_CUMULATIVE
+      .filter(th => th.kyuNum >= targetBelt)
+      .sort((a, b) => b.kyuNum - a.kyuNum)
+      .map(th => ({
+        uid: th.id, kyuNum: th.kyuNum, title: th.title, dualSides: false,
+        desc: th.desc, ytQuery: th.ytQuery, ytCounterQuery: null, techId: null
+      }));
+
+    return [
+      { secId: 'sec_fnd', secTitle: '🙇‍♂️ 1. Etykieta (Rei-ho), Poruszanie i Pady Ukemi (Od Białego Pasa)', items: foundations },
+      { secId: 'sec_throws', secTitle: '🥋 2. Wszystkie Rzuty w Stójce (Nage-waza) – Zalicz Lewą i Prawą Stronę!', items: throws },
+      { secId: 'sec_ne', secTitle: '🔒 3. Parter (Katame-waza): Trzymania, Wyjścia z Dołu i Obracanie Żółwia', items: newaza },
+      { secId: 'sec_fit', secTitle: '💪 4. Test Sprawnościowy i Wymogi Formalne na Pas', items: fitness },
+      { secId: 'sec_th', secTitle: '📖 5. Teoria, Komendy Sędziowskie i Japońskie Słownictwo (Pytania Ustne)', items: theory }
+    ];
+  }
+
+  function isExamItemDone(item) {
+    if (item.dualSides) {
+      return !!examDoneMap[item.uid + '_L'] && !!examDoneMap[item.uid + '_R'];
+    }
+    return !!examDoneMap[item.uid];
+  }
+
+  function selectCumulativeExamBelt(beltNum) {
+    activeExamBelt = parseFloat(beltNum) || 4.5;
+    localStorage.setItem('tymon_exam_belt_v290', String(activeExamBelt));
+    document.querySelectorAll('#examTargetBeltBar .belt-chip').forEach(btn => {
+      btn.classList.toggle('active', parseFloat(btn.dataset.belt) === activeExamBelt);
+    });
+    renderCumulativeExamView();
+    playSound('exp');
+  }
+
+  function setExamFilterMode(mode) {
+    examFilterMode = mode === 'todo' ? 'todo' : 'all';
+    renderCumulativeExamView();
+    playSound('exp');
+  }
+
+  function toggleExamAccordionRow(uid) {
+    if (openExamDrawers.has(uid)) openExamDrawers.delete(uid);
+    else openExamDrawers.add(uid);
+    const el = document.getElementById('accItem_' + uid);
+    if (el) el.classList.toggle('open', openExamDrawers.has(uid));
+  }
+
+  function toggleAllExamDrawers() {
+    const sections = buildCumulativeExamModel(activeExamBelt);
+    allExamDrawersExpanded = !allExamDrawersExpanded;
+    openExamDrawers.clear();
+    if (allExamDrawersExpanded) {
+      sections.forEach(s => s.items.forEach(it => openExamDrawers.add(it.uid)));
+    }
+    renderCumulativeExamView();
+  }
+
+  function toggleExamCheckKey(checkKey, checked, ev) {
+    if (ev) ev.stopPropagation();
+    examDoneMap[checkKey] = !!checked;
+    localStorage.setItem('tymon_exam_done_v290', JSON.stringify(examDoneMap));
+    if (checked) addExp(15);
+    renderCumulativeExamView();
+    autoSyncCloudSilent();
+  }
+
+  function speakExamItemById(uid, ev) {
+    if (ev) ev.stopPropagation();
+    const it = examActionLookup[uid];
+    if (!it) return;
+    speakInstruction(`${it.title}. ${it.desc}`);
+  }
+
+  async function askAiExaminerById(uid, ev) {
+    if (ev) ev.stopPropagation();
+    const it = examActionLookup[uid];
+    if (!it) return;
+    const out = document.getElementById('aiExaminerOutput');
+    out.style.display = 'block';
+    out.innerText = `⏳ AI Egzaminator przygotowuje wskazówki egzaminacyjne dla: "${it.title}"...`;
+    out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    const apiKey = getSafeGeminiApiKey();
+    if (!apiKey) {
+      out.innerText = `ℹ️ Tryb lokalny (brak klucza Gemini API w ⚙️ na górze).\n\n📌 Podsumowanie lokalne dla "${it.title}":\n${it.desc}`;
+      return;
+    }
+    try {
+      const prompt = `Jesteś egzaminatorem PZJudo w klubie MOSiR Bochnia (egzamin dla 11-letniego Tymona, waga ~41.8 kg, cel ${activeExamBelt} Kyu). Wyjaśnij krótko i konkretnie po polsku (w 4 punktach): na co komisja najbardziej patrzy przy punkcie "${it.title}", jaki najczęstszy błąd robią dzieci i jak go uniknąć na egzaminie.`;
+      const res = await callGeminiWithFallback([{ text: prompt }], apiKey);
+      out.innerText = `🎓 WSKAZÓWKA AI EGZAMINATORA (${res.modelUsed}) – ${it.title}:\n\n${res.text}`;
+      addExp(15);
+    } catch (e) {
+      out.innerText = `❌ Błąd połączenia z AI: ${e.message}\n\n📌 Instrukcja lokalna:\n${it.desc}`;
+    }
+  }
+
+  function computeExamProgressStats(targetBelt) {
+    const sections = buildCumulativeExamModel(targetBelt);
+    let total = 0, done = 0;
+    sections.forEach(sec => {
+      sec.items.forEach(it => {
+        if (it.dualSides) {
+          total += 2;
+          if (examDoneMap[it.uid + '_L']) done++;
+          if (examDoneMap[it.uid + '_R']) done++;
+        } else {
+          total += 1;
+          if (examDoneMap[it.uid]) done++;
+        }
+      });
+    });
+    const safeTotal = Math.max(1, total);
+    return { done, total, pct: Math.round((done / safeTotal) * 100) };
+  }
+
+  function renderCumulativeExamView() {
+    const sections = buildCumulativeExamModel(activeExamBelt);
+    const meta = EXAM_BELT_META[activeExamBelt] || EXAM_BELT_META[4.5];
+    document.getElementById('examBannerHeading').innerText = meta.heading;
+    document.getElementById('examBannerSubInfo').innerText = meta.sub;
+
+    const btnAll = document.getElementById('btnFilterAllExam');
+    const btnTodo = document.getElementById('btnFilterTodoExam');
+    if (btnAll) btnAll.style.borderColor = examFilterMode === 'all' ? 'var(--gold)' : 'rgba(255,255,255,0.22)';
+    if (btnTodo) btnTodo.style.borderColor = examFilterMode === 'todo' ? 'var(--gold)' : 'rgba(255,255,255,0.22)';
+
+    examActionLookup = {};
+    const container = document.getElementById('examCumulativeAccordionBox');
+
+    container.innerHTML = sections.map(sec => {
+      const visibleItems = sec.items.filter(it => {
+        examActionLookup[it.uid] = it;
+        return examFilterMode === 'todo' ? !isExamItemDone(it) : true;
+      });
+
+      const doneInSec = sec.items.filter(it => isExamItemDone(it)).length;
+      if (!visibleItems.length) {
+        return `
+          <div class="exam-section-block">
+            <div class="exam-section-header">
+              <span>${sec.secTitle}</span>
+              <span style="font-size:0.75rem; color:var(--green);">✅ Wszystko zaliczone (${doneInSec}/${sec.items.length})!</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const rowsHtml = visibleItems.map(it => {
+        const isOpen = openExamDrawers.has(it.uid);
+        const fullDone = isExamItemDone(it);
+        const isNewOnTarget = it.kyuNum === activeExamBelt && activeExamBelt < 6;
+        const tagCls = getBeltTagClass(it.kyuNum);
+        const tagTxt = getShortBeltTagText(it.kyuNum) + (isNewOnTarget ? ' ★ NOWE' : '');
+
+        let checksHtml = '';
+        if (it.dualSides) {
+          const kL = it.uid + '_L';
+          const kR = it.uid + '_R';
+          const okL = !!examDoneMap[kL];
+          const okR = !!examDoneMap[kR];
+          checksHtml = `
+            <label class="side-check-pill ${okL ? 'done' : ''}" onclick="event.stopPropagation()">
+              <input type="checkbox" style="width:15px; height:15px; margin:0;" ${okL ? 'checked' : ''} onchange="toggleExamCheckKey('${kL}', this.checked, event)"> Lewa
+            </label>
+            <label class="side-check-pill ${okR ? 'done' : ''}" onclick="event.stopPropagation()">
+              <input type="checkbox" style="width:15px; height:15px; margin:0;" ${okR ? 'checked' : ''} onchange="toggleExamCheckKey('${kR}', this.checked, event)"> Prawa
+            </label>
+          `;
+        } else {
+          const ok = !!examDoneMap[it.uid];
+          checksHtml = `
+            <label class="side-check-pill ${ok ? 'done' : ''}" onclick="event.stopPropagation()">
+              <input type="checkbox" style="width:15px; height:15px; margin:0;" ${ok ? 'checked' : ''} onchange="toggleExamCheckKey('${it.uid}', this.checked, event)"> ${ok ? 'Zaliczone' : 'Zalicz'}
+            </label>
+          `;
+        }
+
+        const ytMainBtn = it.ytQuery
+          ? `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.ytQuery)}" target="_blank" rel="noopener" class="btn btn-yt" onclick="event.stopPropagation()">▶ Zobacz na YT (Jak zrobić)</a>`
+          : '';
+        const ytCounterBtn = it.ytCounterQuery
+          ? `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.ytCounterQuery)}" target="_blank" rel="noopener" class="btn btn-ghost" onclick="event.stopPropagation()">🛡️ YT: Kontra / Wyjście</a>`
+          : '';
+        const simBtn = it.techId
+          ? `<button class="btn btn-blue" type="button" onclick="event.stopPropagation(); jumpToKodokanTechnique('${it.techId}')">🥋 Symulator 4 Kroków</button>
+             <button class="btn btn-green" type="button" onclick="event.stopPropagation(); addTechniqueToMyPlan('${it.techId}')">➕ Do Planu Dnia</button>`
+          : '';
+
+        return `
+          <div class="exam-acc-item ${fullDone ? 'done-all' : ''} ${isOpen ? 'open' : ''}" id="accItem_${it.uid}">
+            <div class="exam-acc-head" onclick="toggleExamAccordionRow('${it.uid}')">
+              <div class="exam-acc-left">
+                <span class="exam-belt-tag ${tagCls}">${tagTxt}</span>
+                <span class="exam-acc-title">${it.title} <span class="exam-acc-chevron">▼</span></span>
+              </div>
+              <div class="exam-acc-checks">
+                ${checksHtml}
+              </div>
+            </div>
+            <div class="exam-acc-drawer">
+              <div class="exam-drawer-desc">${it.desc}</div>
+              <div class="exam-drawer-actions">
+                ${ytMainBtn}
+                ${simBtn}
+                ${ytCounterBtn}
+                <button class="btn btn-gold" type="button" onclick="speakExamItemById('${it.uid}', event)">🔊 Przeczytaj</button>
+                <button class="btn btn-purple" type="button" onclick="askAiExaminerById('${it.uid}', event)">🤖 Zapytaj AI Egzaminatora</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="exam-section-block">
+          <div class="exam-section-header">
+            <span>${sec.secTitle}</span>
+            <span style="font-size:0.75rem; color:var(--blue);">${doneInSec} / ${sec.items.length} gotowe</span>
+          </div>
+          ${rowsHtml}
+        </div>
+      `;
+    }).join('');
+
+    const stats = computeExamProgressStats(activeExamBelt);
+    document.getElementById('examReadinessBadge').innerText = `Gotowość (${activeExamBelt} Kyu): ${stats.pct}% (${stats.done}/${stats.total})`;
+    document.getElementById('examReadinessBar').style.width = stats.pct + '%';
+
+    const heroStats = computeExamProgressStats(4.5);
+    const heroEl = document.getElementById('heroExamPct');
+    if (heroEl) heroEl.innerText = heroStats.pct + '%';
+  }
+
+  /*************************************************************************
+   * 2. SYMULATOR 4 KROKÓW, ZAWODY, PLAN TYGODNIA, HIIT & MOBILNOŚĆ
+   *************************************************************************/
   let filteredTechList = [];
   let selectedTechIdx = 0;
   let currentAnatomyTab = 0;
@@ -1548,6 +1964,12 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     if (detailCard) detailCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  function speakCurrentMasterCard() {
+    const tech = filteredTechList[selectedTechIdx] || KODOKAN_CURRICULUM[0];
+    const el = document.getElementById('activeAnatomyTextBox');
+    if (tech && el) speakInstruction(`${tech.name}. ${el.innerText}`);
+  }
+
   function renderKodokanMasterCard(tabIdx = 0, simStep = 1) {
     currentAnatomyTab = tabIdx;
     currentSimStep = simStep;
@@ -1563,8 +1985,6 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     ];
 
     const activeAnatomy = anatomyTabs[tabIdx] || anatomyTabs[0];
-    const voiceFull = `${tech.name}. ${activeAnatomy.text}`.replace(/'/g, "").replace(/\n/g, " ");
-
     const qOfficial = encodeURIComponent(tech.ytQueryName + " official");
     const qCounter = encodeURIComponent(tech.ytQueryName.replace("Kodokan Judo", "") + (tech.group === 'ne' ? " escape judo" : " defense counter judo"));
     const qSolo = encodeURIComponent(tech.ytQueryName.replace("Kodokan Judo", "") + " uchikomi bands solo drill judo");
@@ -1577,8 +1997,8 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
           <h2 style="margin-top:6px; margin-bottom:0;">${tech.name}</h2>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <a href="https://www.youtube.com/results?search_query=${qOfficial}" target="_blank" rel="noopener" class="btn btn-yt">▶ Jak zrobić (YouTube)</a>
-          <button class="btn btn-blue" onclick="speakInstruction('${voiceFull}')">🔊 Czytaj</button>
+          <a href="https://www.youtube.com/results?search_query=${qOfficial}" target="_blank" rel="noopener" class="btn btn-yt">▶ Zobacz na YT</a>
+          <button class="btn btn-blue" onclick="speakCurrentMasterCard()">🔊 Czytaj</button>
           <button class="btn btn-green" onclick="addTechniqueToMyPlan('${tech.id}')">➕ Do Planu Dnia!</button>
         </div>
       </div>
@@ -1587,16 +2007,14 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
         ${anatomyTabs.map((tab, i) => `<button class="cam-btn ${i === tabIdx ? 'active' : ''}" onclick="renderKodokanMasterCard(${i}, ${currentSimStep})">${tab.title}</button>`).join('')}
       </div>
 
-      <div style="background:rgba(16,185,129,0.12); border:2px solid var(--green); border-radius:12px; padding:12px; margin:9px 0; white-space:pre-line; font-size:0.83rem;">
-        ${activeAnatomy.text}
-      </div>
+      <div id="activeAnatomyTextBox" style="background:rgba(16,185,129,0.12); border:2px solid var(--green); border-radius:12px; padding:12px; margin:9px 0; white-space:pre-line; font-size:0.83rem;">${activeAnatomy.text}</div>
 
       ${buildPrecisionSimulatorSVG(tech.mechType, currentSimStep)}
 
       <div style="background:#0a1122; border:2px solid var(--gold); border-radius:14px; padding:12px; margin-top:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong style="color:var(--gold); font-size:0.88rem;">🏠 KOMPLETNE STACJE TRENINGU W DOMU Z INSTRUKCJAMI KROK PO KROKU</strong>
-          <button class="btn btn-gold" onclick="addTechniqueToMyPlan('${tech.id}')">➕ DOPISZ CAŁY ZESTAW DO PLANU TYGODNIA</button>
+          <strong style="color:var(--gold); font-size:0.88rem;">🏠 STACJE TRENINGU W DOMU KROK PO KROKU</strong>
+          <button class="btn btn-gold" onclick="addTechniqueToMyPlan('${tech.id}')">➕ DOPISZ DO PLANU TYGODNIA</button>
         </div>
         <div class="station-grid">
           <div class="station-card" style="border-top-color:var(--green);">
@@ -1626,32 +2044,39 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     `;
   }
 
+  function speakTourneyCard(idx) {
+    const item = TOURNAMENT_TACTICS_DB[idx];
+    if (item) speakInstruction(`${item.title}. ${item.desc}`);
+  }
+
   function renderTournamentCards(filterCat = 'all') {
     ['all', 'green', 'chaos', 'side'].forEach(c => {
       const btn = document.getElementById('tourneyFilter_' + c);
       if (btn) btn.classList.toggle('active', c === filterCat);
     });
-    const list = filterCat === 'all' ? TOURNAMENT_TACTICS_DB : TOURNAMENT_TACTICS_DB.filter(x => x.cat === filterCat);
     const box = document.getElementById('tournamentCardsContainer');
-    box.innerHTML = list.map(item => `
-      <div class="station-card" style="border-top-color:${item.cat === 'green' ? 'var(--green)' : (item.cat === 'chaos' ? 'var(--orange)' : 'var(--gold)')};">
-        <div><h4>${item.title}</h4><p>${item.desc}</p></div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-blue" style="flex:1;" onclick="speakInstruction('${item.title}. ${item.desc.replace(/\n/g, ' ').replace(/'/g, '')}')">🔊 Czytaj</button>
-          <button class="btn btn-green" style="flex:1;" onclick="addTechniqueToMyPlan('${item.techLink}')">➕ Do Planu Dnia</button>
+    box.innerHTML = TOURNAMENT_TACTICS_DB.map((item, idx) => {
+      if (filterCat !== 'all' && item.cat !== filterCat) return '';
+      return `
+        <div class="station-card" style="border-top-color:${item.cat === 'green' ? 'var(--green)' : (item.cat === 'chaos' ? 'var(--orange)' : 'var(--gold)')};">
+          <div><h4>${item.title}</h4><p>${item.desc}</p></div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-blue" style="flex:1;" onclick="speakTourneyCard(${idx})">🔊 Czytaj</button>
+            <button class="btn btn-green" style="flex:1;" onclick="addTechniqueToMyPlan('${item.techLink}')">➕ Do Planu Dnia</button>
+          </div>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   const WEEKLY_KUMIKATA_SCHEDULE = {
-    1: { dayName: "Poniedziałek", gripTitle: "🖐️ PONIEDZIAŁEK – TRIK #1: „Dwuklik: 1. Rękaw ➔ 2. Wpięcie Kołnierza (3x 15 powt.)”", gripDesc: "INSTRUKCJA: 1. PRAWĄ dłonią złap najpierw rękaw przy łokciu. 2. Ułamek sekundy później wstrzel LEWĄ dłoń od dołu i wepnij ją w kołnierz przy obojczyku!", bossTxt: "Pokaż Tacie: 10 szybkich 'Dwuklików' + Hiza-guruma i Okuri-ashi-harai na obie strony pod 4.5 Kyu!", defaultTechIds: ["t6_hizaguruma", "t4_okuriashi", "t5_kouchi"] },
-    2: { dayName: "Wtorek", gripTitle: "🖐️ WTOREK – TRIK #2: „Otwarcie Rękawa w Górę + Wejścia pod Tsuri-goshi i Ippon-seoi”", gripDesc: "INSTRUKCJA: 1. Wepnij lewą dłoń w kołnierz, prawą złap rękaw gumy. 2. Pociągnij rękaw w górę i wejdź nisko na dwa ugięte kolana!", bossTxt: "Pokaż Tacie: Tsuri-goshi, O-goshi oraz Ippon-seoi-nage na LEWĄ i PRAWĄ stronę!", defaultTechIds: ["t45_tsurigoshi", "t5_ipponseoi", "t6_ogoshi"] },
-    3: { dayName: "Środa", gripTitle: "🖐️ ŚRODA – TRIK #3: „Parter Egzaminacyjny: Kata-gatame, Mune-gatame + Wyjścia i Żółw”", gripDesc: "INSTRUKCJA: Na dywanie z poduszką przećwicz trzymania na 4.5 Kyu, płynne przejścia między nimi, ucieczki Mostem/Krewetką oraz obracanie Żółwia!", bossTxt: "Pokaż Tacie: Kata-gatame, Mune-gatame, obrócenie Żółwia za dalszy łokieć i test 4x 20!", defaultTechIds: ["t45_munegatame", "t6_katagatame", "t45_turtle1"] },
-    4: { dayName: "Czwartek", gripTitle: "🖐️ CZWARTEK – TRIK #4: „Powtórka Stójki 6–5 Kyu na Obie Strony (Wymóg u Trenera Maja!)”", gripDesc: "INSTRUKCJA: Przejdź w ruchu bez krzyżowania nóg: De-ashi-barai, O-soto-gari, O-uchi-gari, Tai-otoshi i Sasae!", bossTxt: "Pokaż Tacie: czyste wejścia bez krzyżowania nóg na lewą i prawą stronę + 3 pytania z teorii!", defaultTechIds: ["t6_osoto", "t6_ouchi", "t5_taiotoshi", "t45_sasae"] },
-    5: { dayName: "Piątek", gripTitle: "🖐️ PIĄTEK – TRIK #5: „Zegarek do Ucha pod Harai-goshi, Uchi-matę i Tomoe-nage”", gripDesc: "INSTRUKCJA: Szlifujemy rzuty wyższego pasa (4 Kyu) oraz koronną Uchi-matę Tymka!", bossTxt: "Pokaż Tacie: kombinację Kouchi-gari ➔ Uchi-mata / Harai-goshi!", defaultTechIds: ["t35_uchimata", "t45_haraigoshi", "t4_tomoenage"] },
-    6: { dayName: "Sobota", gripTitle: "🖐️ SOBOTA – PRÓBNY EGZAMIN 4.5 KYU PRZED TATĄ!", gripDesc: "INSTRUKCJA: 1. Ukłony Tachi-rei i Za-rei + 4 pady Ukemi. 2. Rzuty na L i P stronę. 3. Parter + wyjścia. 4. Sprawność 4x 20 + przepytanka z teorii!", bossTxt: "Pełna symulacja egzaminu 4.5 Kyu przed Tatą (+100 EXP)!", defaultTechIds: ["t45_tsurigoshi", "t4_okuriashi", "t5_ipponseoi", "t45_munegatame"] },
-    0: { dayName: "Niedziela", gripTitle: "🧘‍♂️ NIEDZIELA – REGENERACJA: „Rozciąganie Bioder + Etykieta Rei-ho i Ukemi”", gripDesc: "INSTRUKCJA: Spokojne rozciągnięcie mięśni, wiązanie pasa Obi na czas oraz czyste pady z brodą przy mostku.", bossTxt: "Sesja rozciągania, Za-rei i 10 czystych padów Ukemi (+100 EXP)!", defaultTechIds: ["t6_ukemi", "t6_kesa"] }
+    1: { dayName: "Poniedziałek", gripTitle: "🖐️ PONIEDZIAŁEK – TRIK #1: „Dwuklik: 1. Rękaw ➔ 2. Wpięcie Kołnierza (3x 15 powt.)”", gripDesc: "1. PRAWĄ dłonią złap najpierw rękaw przy łokciu.\n2. Ułamek sekundy później wstrzel LEWĄ dłoń od dołu i wepnij ją w kołnierz przy obojczyku!", bossTxt: "Pokaż Tacie: 10 szybkich 'Dwuklików' + Hiza-guruma i Okuri-ashi-barai na obie strony pod 4.5 Kyu!", defaultTechIds: ["t6_hizaguruma", "t4_okuriashi", "t5_kouchi"] },
+    2: { dayName: "Wtorek", gripTitle: "🖐️ WTOREK – TRIK #2: „Otwarcie Rękawa w Górę + Wejścia pod Tsuri-goshi i Ippon-seoi”", gripDesc: "1. Wepnij lewą dłoń w kołnierz, prawą złap rękaw gumy.\n2. Pociągnij rękaw w górę i wejdź nisko na dwa ugięte kolana!", bossTxt: "Pokaż Tacie: Tsuri-goshi, O-goshi oraz Ippon-seoi-nage na LEWĄ i PRAWĄ stronę!", defaultTechIds: ["t45_tsurigoshi", "t5_ipponseoi", "t6_ogoshi"] },
+    3: { dayName: "Środa", gripTitle: "🖐️ ŚRODA – TRIK #3: „Parter Egzaminacyjny: Kata-gatame, Mune-gatame + Wyjścia i Żółw”", gripDesc: "Na dywanie z poduszką przećwicz trzymania od 6 Kyu do 4.5 Kyu, ucieczki Mostem/Krewetką oraz obracanie Żółwia!", bossTxt: "Pokaż Tacie: Kata-gatame, Mune-gatame, obrócenie Żółwia za dalszy łokieć i test 4x 20!", defaultTechIds: ["t45_munegatame", "t6_katagatame", "t45_turtle1"] },
+    4: { dayName: "Czwartek", gripTitle: "🖐️ CZWARTEK – TRIK #4: „Powtórka Stójki od Białego Pasa na Obie Strony”", gripDesc: "Przejdź w ruchu bez krzyżowania nóg: De-ashi-barai, O-soto-gari, O-uchi-gari, Tai-otoshi i Sasae!", bossTxt: "Pokaż Tacie: czyste wejścia bez krzyżowania nóg na lewą i prawą stronę + 3 pytania z teorii!", defaultTechIds: ["t6_osoto", "t6_ouchi", "t5_taiotoshi", "t45_sasae"] },
+    5: { dayName: "Piątek", gripTitle: "🖐️ PIĄTEK – TRIK #5: „Zegarek do Ucha pod Harai-goshi, Uchi-matę i Tomoe-nage”", gripDesc: "Szlifujemy rzuty wyższego pasa (4 Kyu) oraz koronną Uchi-matę Tymka!", bossTxt: "Pokaż Tacie: kombinację Kouchi-gari ➔ Uchi-mata / Harai-goshi!", defaultTechIds: ["t35_uchimata", "t45_haraigoshi", "t4_tomoenage"] },
+    6: { dayName: "Sobota", gripTitle: "🖐️ SOBOTA – PRÓBNY EGZAMIN SKUMULOWANY PRZED TATĄ!", gripDesc: "1. Ukłony Tachi-rei i Za-rei + 4 pady Ukemi.\n2. Rzuty od białego pasa na L i P stronę.\n3. Parter + wyjścia.\n4. Sprawność 4x 20 + przepytanka z teorii!", bossTxt: "Pełna symulacja egzaminu 4.5 Kyu przed Tatą (+100 EXP)!", defaultTechIds: ["t45_tsurigoshi", "t4_okuriashi", "t5_ipponseoi", "t45_munegatame"] },
+    0: { dayName: "Niedziela", gripTitle: "🧘‍♂️ NIEDZIELA – REGENERACJA: „Rozciąganie Bioder + Etykieta Rei-ho i Ukemi”", gripDesc: "Spokojne rozciągnięcie mięśni, wiązanie pasa Obi na czas oraz czyste pady z brodą przy mostku.", bossTxt: "Sesja rozciągania, Za-rei i 10 czystych padów Ukemi (+100 EXP)!", defaultTechIds: ["t6_ukemi", "t6_kesa"] }
   };
 
   let activePlanDay = new Date().getDay();
@@ -1668,7 +2093,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
   }
 
   function getWeeklyStateMap() {
-    const raw = localStorage.getItem('tymon_weekly_plan_v280');
+    const raw = localStorage.getItem('tymon_weekly_plan_v290');
     if (raw) {
       try {
         const parsed = JSON.parse(raw);
@@ -1680,12 +2105,12 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       } catch (e) {}
     }
     const fresh = buildDefaultWeeklyMap();
-    localStorage.setItem('tymon_weekly_plan_v280', JSON.stringify(fresh));
+    localStorage.setItem('tymon_weekly_plan_v290', JSON.stringify(fresh));
     return fresh;
   }
 
   function saveWeeklyStateMap(map) {
-    localStorage.setItem('tymon_weekly_plan_v280', JSON.stringify(map));
+    localStorage.setItem('tymon_weekly_plan_v290', JSON.stringify(map));
     const curList = (map[activePlanDay] && map[activePlanDay].items) ? map[activePlanDay].items : [];
     document.getElementById('planCounterTop').innerText = curList.length;
     autoSyncCloudSilent();
@@ -1743,6 +2168,11 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     renderWeeklyPlanView();
   }
 
+  function speakActiveDayGrip() {
+    const dayCfg = WEEKLY_KUMIKATA_SCHEDULE[activePlanDay] || WEEKLY_KUMIKATA_SCHEDULE[1];
+    speakInstruction(`${dayCfg.gripTitle}. ${dayCfg.gripDesc}`);
+  }
+
   function renderWeeklyPlanView() {
     const map = getWeeklyStateMap();
     const dayCfg = WEEKLY_KUMIKATA_SCHEDULE[activePlanDay] || WEEKLY_KUMIKATA_SCHEDULE[1];
@@ -1755,7 +2185,6 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       return `<button class="day-pill-btn ${d === activePlanDay ? 'active' : ''}" onclick="selectPlanDay(${d})">📅 ${cfg.dayName}<br><span style="font-size:0.64rem;">(${st.items.length} techn.)</span></button>`;
     }).join('');
 
-    const gripVoice = `${dayCfg.gripTitle}. ${dayCfg.gripDesc}`.replace(/'/g, "").replace(/\n/g, " ");
     document.getElementById('dailyKumiKataCard').innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
         <div style="flex:1;">
@@ -1764,7 +2193,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
           <p style="font-size:0.8rem; color:var(--txt); white-space:pre-line; margin-top:4px;">${dayCfg.gripDesc}</p>
         </div>
         <div style="display:flex; gap:6px; align-items:center;">
-          <button class="btn btn-blue" style="padding:5px 9px; font-size:0.71rem;" onclick="speakInstruction('${gripVoice}')">🔊 Czytaj</button>
+          <button class="btn btn-blue" style="padding:5px 9px; font-size:0.71rem;" onclick="speakActiveDayGrip()">🔊 Czytaj</button>
           <input type="checkbox" style="width:24px; height:24px; cursor:pointer;" ${dayState.gripDone ? 'checked' : ''} onchange="toggleDailyGripTrick(this.checked)">
         </div>
       </div>
@@ -1778,11 +2207,13 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       box.innerHTML = dayState.items.map((item, idx) => {
         const tech = KODOKAN_CURRICULUM.find(t => t.id === item.techId) || KODOKAN_CURRICULUM[0];
         const allDone = item.doneWarm && item.doneDry && item.doneBands && item.doneFloor;
+        const qYt = encodeURIComponent(tech.ytQueryName + " official");
         return `
           <div class="quest-item" style="border-left-color:${allDone ? 'var(--green)' : 'var(--gold)'};">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
               <strong style="font-size:0.88rem; color:var(--gold);">🎯 #${idx + 1}: ${tech.name} (${tech.beltBadge})</strong>
-              <div style="display:flex; gap:5px;">
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <a href="https://www.youtube.com/results?search_query=${qYt}" target="_blank" rel="noopener" class="btn btn-yt" style="padding:3px 8px; font-size:0.7rem;">▶ YT</a>
                 <button class="btn btn-blue" style="padding:3px 8px; font-size:0.7rem;" onclick="jumpToKodokanTechnique('${tech.id}')">🥋 Symulator</button>
                 <button class="btn btn-ghost" style="padding:3px 8px; font-size:0.7rem;" onclick="removeTechFromPlan(${idx})">✕ Usuń</button>
               </div>
@@ -1813,7 +2244,6 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     }
   }
 
-  // ==================== SILNIK SZYBKOŚCI HIIT & MOBILNOŚCI ====================
   let hiitCfg = { presetId: 'speed', work: 10, rest: 15, rounds: 8 };
   let hiitState = { running: false, isWork: true, curRound: 1, secLeft: 10, intervalId: null, reactionTimeout: null };
   const TABATA_DRILL_HINTS = [
@@ -1927,12 +2357,14 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
 
   function addAllMobilityToPlan() { addTechniqueToMyPlan('t6_ukemi'); }
 
-  // ==================== BEZPIECZNA INTEGRACJA GEMINI API ====================
+  /*************************************************************************
+   * 3. BEZPIECZNA INTEGRACJA GEMINI API (FALLBACK + AUTO-DETEKCJA MODELI)
+   *************************************************************************/
   function loadFightVideo(e) {
     const file = e.target.files[0]; if (!file) return;
     const vid = document.getElementById('fightVideoPlayer');
     vid.src = URL.createObjectURL(file); vid.load();
-    document.getElementById('aiVideoOutput').innerText = `✅ Wgrano wideo: "${file.name}". Ustaw moment wejścia (najlepiej czysty kadr bez zasłoniętej maty!) i kliknij analizę!`;
+    document.getElementById('aiVideoOutput').innerText = `✅ Wgrano wideo: "${file.name}". Ustaw moment wejścia i kliknij analizę!`;
   }
 
   function setVideoSpeed(rate) { document.getElementById('fightVideoPlayer').playbackRate = rate; }
@@ -1960,7 +2392,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     const ctx = canvas.getContext('2d');
 
     for (let i = 0; i < 4; i++) {
-      let t = Math.min(duration - 0.05, startTime + i * 0.35);
+      const t = Math.min(duration - 0.05, startTime + i * 0.35);
       await seekVideoPromise(vid, Math.max(0, t));
       ctx.drawImage(vid, 0, 0, targetW, targetH);
       const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
@@ -1977,17 +2409,24 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     try { await extractFourFrameSequence(); playSound('exp'); } catch (e) { alert(e.message); }
   }
 
-  const GEMINI_2026_MODELS = ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-3-flash-preview', 'gemini-2.0-flash'];
+  const GEMINI_CANDIDATE_MODELS = [
+    'gemini-2.5-flash',
+    'gemini-2.5-flash-lite',
+    'gemini-2.5-pro',
+    'gemini-3-flash-preview',
+    'gemini-2.0-flash'
+  ];
 
   async function callGeminiWithFallback(partsArray, rawApiKey) {
     const apiKey = (rawApiKey || '').trim();
     if (!apiKey) throw new Error("Brak klucza Gemini API. Wklej go bezpiecznie w Ustawieniach (⚙️) lub pliku config.js.");
 
     const errors = [];
-    for (const modelName of GEMINI_2026_MODELS) {
+    for (const modelName of GEMINI_CANDIDATE_MODELS) {
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contents: [{ parts: partsArray }], generationConfig: { temperature: 0.35 } })
         });
         const data = await res.json();
@@ -2005,15 +2444,22 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       }
     }
 
+    // Dynamiczna auto-detekcja najnowszego aktywnego modelu Gemini przypisanego do klucza użytkownika
     try {
       const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
       const listData = await listRes.json();
       if (listRes.ok && Array.isArray(listData.models)) {
-        const validModel = listData.models.find(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent') && m.name.includes('gemini'));
-        if (validModel) {
-          const cleanName = validModel.name.replace('models/', '');
+        const validModels = listData.models.filter(m =>
+          Array.isArray(m.supportedGenerationMethods) &&
+          m.supportedGenerationMethods.includes('generateContent') &&
+          m.name.includes('gemini')
+        );
+        if (validModels.length > 0) {
+          const preferred = validModels.find(m => m.name.includes('flash')) || validModels[0];
+          const cleanName = preferred.name.replace('models/', '');
           const retryRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${cleanName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ contents: [{ parts: partsArray }] })
           });
           const retryData = await retryRes.json();
@@ -2050,9 +2496,9 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     btn.disabled = true; btn.innerText = "⏳ Wycinam 4 klatki ruchu...";
     try {
       const frames = await extractFourFrameSequence();
-      if (!apiKey) { out.innerText = `✅ Wycięto 4 klatki ruchu! Wklej klucz Gemini API w ⚙️ na górze, aby uruchomić analizę AI.`; return; }
+      if (!apiKey) { out.innerText = "✅ Wycięto 4 klatki ruchu! Wklej klucz Gemini API w ⚙️ na górze, aby uruchomić analizę AI."; return; }
       btn.innerText = "⏳ AI Sensei analizuje 4 klatki...";
-      const promptText = `Jesteś trenerem Kodokan Judo i egzaminatorem PZJudo analizującym 4 klatki 11-letniego judoki Tymona (~41.8 kg). Oceń konkretnie po polsku: 1. Ustawienie stóp i nogi podporowej (bez krzyżowania nóg), 2. Wychylenie Kuzushi i chwyt Kumi-kata, 3. Pracę bioder/parteru i gospodarowanie tlenem, 4. Ćwiczenie naprawcze pod egzamin 4.5 Kyu i zawody. Pytanie: ${q}`;
+      const promptText = `Jesteś trenerem Kodokan Judo i egzaminatorem PZJudo analizującym 4 klatki 11-letniego judoki Tymona (~41.8 kg). Oceń konkretnie po polsku: 1. Ustawienie stóp i nogi podporowej (bez krzyżowania nóg), 2. Wychylenie Kuzushi i chwyt Kumi-kata, 3. Pracę bioder/parteru i gospodarowanie tlenem, 4. Ćwiczenie naprawcze pod egzamin ${activeExamBelt} Kyu i zawody. Pytanie: ${q}`;
       const parts = [{ text: promptText }];
       frames.forEach(f => parts.push({ inline_data: { mime_type: "image/jpeg", data: f.base64 } }));
       const result = await callGeminiWithFallback(parts, apiKey);
@@ -2062,14 +2508,16 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     finally { btn.disabled = false; btn.innerText = "🤖 ANALIZUJ SEKWENCJĘ WIDEO Z AI SENSEIEM (GEMINI API)"; }
   }
 
-  // ==================== PASKI MASTER + KALKULATOR PALIWA TYMKA (~41.6–42 KG) ====================
+  /*************************************************************************
+   * 4. PASKI MASTER + KALKULATOR PALIWA MŁODEGO JUDOKI (~41.6–42 KG)
+   *************************************************************************/
   function getCleanMasteryGoals() {
     return [
       { id: 'ashiwaza', title: '🦵 1. Master Pracy Nóg i Szybkości HIIT', current: 0, target: 20, unit: 'sesji' },
       { id: 'kuzushi', title: '🟡 2. Master Wychyleń (Gumy Uchikomi) & Kołnierza', current: 0, target: 20, unit: 'sesji' },
       { id: 'uchimata', title: '🔥 3. Master Rzutów Egzaminacyjnych & Kontr', current: 0, target: 20, unit: 'sesji' },
       { id: 'newaza', title: '🔒 4. Master Parteru (Trzymania, Wyjścia, Żółw)', current: 0, target: 15, unit: 'sesji' },
-      { id: 'core', title: '🧘‍♂️ 5. Master Sprawności (4x20) & Mobilności', current: 0, target: 15, unit: 'sesji' }
+      { id: 'core', title: '🧘‍♂️ 5. Master Sprawności & Mobilności', current: 0, target: 15, unit: 'sesji' }
     ];
   }
 
@@ -2079,23 +2527,23 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     localStorage.setItem('tymon_clean_init_v270', 'true');
   }
 
-  let totalExp = parseInt(localStorage.getItem('tymon_judo_exp_v270'));
+  let totalExp = parseInt(localStorage.getItem('tymon_judo_exp_v270'), 10);
   if (isNaN(totalExp) || totalExp < 0) totalExp = 0;
   let masteryGoals = JSON.parse(localStorage.getItem('tymon_mastery_goals_v270')) || getCleanMasteryGoals();
 
   function resetAllProgressToZero() {
-    if (!confirm("Czy na pewno chcesz wyzerować punkty Tymona do LVL 1 (0 EXP), ustawić paski Mastera na 0% i przywrócić domyślny Plan Tygodnia?")) return;
+    if (!confirm("Czy na pewno chcesz wyzerować punkty Tymona do LVL 1 (0 EXP), wyczyścić odhaczenia na liście egzaminacyjnej i przywrócić domyślny Plan Tygodnia?")) return;
     totalExp = 0;
     localStorage.setItem('tymon_judo_exp_v270', '0');
     masteryGoals = getCleanMasteryGoals();
     localStorage.setItem('tymon_mastery_goals_v270', JSON.stringify(masteryGoals));
     const freshPlan = buildDefaultWeeklyMap();
-    localStorage.setItem('tymon_weekly_plan_v280', JSON.stringify(freshPlan));
+    localStorage.setItem('tymon_weekly_plan_v290', JSON.stringify(freshPlan));
     mealLog = [];
     localStorage.setItem('tymon_only_meals', JSON.stringify(mealLog));
     examDoneMap = {};
-    localStorage.setItem('tymon_exam_done_v280', JSON.stringify(examDoneMap));
-    updateHud(); renderMasteryGoals(); renderWeeklyPlanView(); renderMealLog(); renderExamSyllabus();
+    localStorage.setItem('tymon_exam_done_v290', JSON.stringify(examDoneMap));
+    updateHud(); renderMasteryGoals(); renderWeeklyPlanView(); renderMealLog(); renderCumulativeExamView();
     autoSyncCloudSilent(); playSound('exp');
   }
 
@@ -2128,40 +2576,40 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
 
   function completeBossPresentation() { addExp(100); incrementMastery('kuzushi', 1); }
 
+  // Baza najpopularniejszych produktów wysokobiałkowych i około-treningowych (na 100 g)
   const POPULAR_FUNCTIONAL_FOODS_DB = [
-    { name: "🥛 Skyr naturalny Piątnica / Zott (Nr 1 High-Protein – 12g B / 0% T)", kcal: 64, p: 12.0, c: 4.1, f: 0.0 },
-    { name: "🥤 Skyr pitny naturalny/owocowy (Szybka regeneracja po macie)", kcal: 63, p: 11.0, c: 4.2, f: 0.2 },
+    { name: "🥛 Skyr naturalny Piątnica / Zott (High-Protein – 12g B / 0% T)", kcal: 64, p: 12.0, c: 4.1, f: 0.0 },
+    { name: "🥤 Skyr pitny naturalny (Szybkie białko po treningu na macie)", kcal: 62, p: 7.6, c: 6.8, f: 0.2 },
     { name: "🥣 Serek wiejski wysokobiałkowy Piątnica / Delikate (14g B)", kcal: 92, p: 14.0, c: 2.3, f: 3.0 },
     { name: "🥛 Kefir Protein Go Active / Mlekovita (Regeneracja i mikrobiom)", kcal: 54, p: 10.0, c: 3.5, f: 0.2 },
-    { name: "🍌 Banan (Lekkostrawny Turbo-Gaz na 60 min przed walkami Randori)", kcal: 89, p: 1.1, c: 22.8, f: 0.3 },
+    { name: "🧀 Twaróg chudy wysokobiałkowy (Najlepszy stosunek białka – 18.5g B)", kcal: 98, p: 18.5, c: 3.5, f: 0.5 },
+    { name: "🍌 Banan (Lekkostrawne paliwo na 60 min przed Randori)", kcal: 89, p: 1.1, c: 22.8, f: 0.3 },
     { name: "🍘 Wafle ryżowe z miodem (Lekki brzuch do padów Ukemi)", kcal: 365, p: 7.0, c: 81.5, f: 2.2 },
     { name: "🍎 Mus owocowy 100% w tubce (Szybki glikogen między walkami)", kcal: 55, p: 0.5, c: 12.5, f: 0.2 },
-    { name: "🧀 Twaróg chudy / półtłusty wysokobiałkowy (18.5g B / 100g)", kcal: 98, p: 18.5, c: 3.5, f: 1.5 },
     { name: "🍗 Pierś z kurczaka pieczona/gotowana (Czyste białko – 21.5g B)", kcal: 99, p: 21.5, c: 0.0, f: 1.3 },
     { name: "🍚 Kurczak z ryżem i warzywami (Pełny obiad potreningowy Judoki)", kcal: 145, p: 16.5, c: 18.0, f: 1.2 },
-    { name: "🥚 Jajka całe / Jajecznica (Siła chwytu Kumi-kata i czas reakcji)", kcal: 143, p: 12.5, c: 0.7, f: 9.7 },
-    { name: "🐟 Łosoś pieczony (Omega-3 na stawy i układ nerwowy)", kcal: 208, p: 20.4, c: 0.0, f: 13.4 },
-    { name: "🐟 Śledzie w oleju dobrze odsączone (Naturalne Omega-3 i Witamina D)", kcal: 240, p: 16.5, c: 0.5, f: 19.0 },
+    { name: "🥚 Jajka całe / Jajecznica (Siła chwytu Kumi-kata i układ nerwowy)", kcal: 143, p: 12.5, c: 0.7, f: 9.7 },
+    { name: "🐟 Łosoś pieczony (Omega-3 na stawy i koncentrację)", kcal: 208, p: 20.4, c: 0.0, f: 13.4 },
+    { name: "🐟 Śledzie w oleju dobrze odsączone (Naturalne Omega-3 i Wit. D)", kcal: 240, p: 16.5, c: 0.5, f: 19.0 },
     { name: "🌾 Płatki owsiane górskie (Owsianka Mistrza – energia długofalowa)", kcal: 366, p: 11.9, c: 62.0, f: 7.2 },
-    { name: "🥔 Ziemniaki gotowane / pieczone (Potas przeciw skurczom i energia)", kcal: 77, p: 1.9, c: 17.5, f: 0.1 },
+    { name: "🥔 Ziemniaki gotowane / pieczone (Potas przeciw skurczom)", kcal: 77, p: 1.9, c: 17.5, f: 0.1 },
     { name: "🍯 Domowy Izotonik Judoki (Woda + miód + cytryna + szczypta soli)", kcal: 35, p: 0.1, c: 8.8, f: 0.0 }
   ];
 
-  let foods = JSON.parse(localStorage.getItem('tymon_foods_v270')) || POPULAR_FUNCTIONAL_FOODS_DB;
+  let foods = JSON.parse(localStorage.getItem('tymon_foods_v290')) || POPULAR_FUNCTIONAL_FOODS_DB;
   let mealLog = JSON.parse(localStorage.getItem('tymon_only_meals')) || [];
-  let TYMON_GOAL = JSON.parse(localStorage.getItem('tymon_goal_v280')) || { weight: 41.8, kcal: 2100, p: 85, c: 285, f: 65 };
+  let TYMON_GOAL = JSON.parse(localStorage.getItem('tymon_goal_v290')) || { weight: 41.8, kcal: 2100, p: 85, c: 285, f: 65 };
 
   function recalcTymonMacroTargets() {
     const wRaw = parseFloat(document.getElementById('tymonWeightInput')?.value);
     const kRaw = parseInt(document.getElementById('tymonKcalTargetInput')?.value, 10);
     const weight = (Number.isFinite(wRaw) && wRaw >= 25 && wRaw <= 95) ? +wRaw.toFixed(1) : 41.8;
     const kcal = (Number.isFinite(kRaw) && kRaw >= 1200 && kRaw <= 4500) ? kRaw : 2100;
-    // Ok. 2.0 g białka / kg masy ciała dla młodego judoki w okresie treningowym (~84–85 g przy 41.6–42 kg)
     const p = Math.round(weight * 2.02);
     const f = Math.round((kcal * 0.28) / 9);
     const c = Math.max(100, Math.round((kcal - (p * 4) - (f * 9)) / 4));
     TYMON_GOAL = { weight, kcal, p, c, f };
-    localStorage.setItem('tymon_goal_v280', JSON.stringify(TYMON_GOAL));
+    localStorage.setItem('tymon_goal_v290', JSON.stringify(TYMON_GOAL));
     document.getElementById('topGoalLabel').innerText = `${kcal} kcal | ${p}g B`;
     document.getElementById('goalKcal').innerText = kcal;
     document.getElementById('goalP').innerText = p;
@@ -2194,7 +2642,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
   }
 
   function updateFoodPreview() {
-    const idx = parseInt(document.getElementById('calcFoodSelect').value) || 0;
+    const idx = parseInt(document.getElementById('calcFoodSelect').value, 10) || 0;
     const f = foods[idx] || foods[0];
     const g = parseFloat(document.getElementById('calcGramsInput').value) || 0;
     if (!f) return;
@@ -2203,7 +2651,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
   }
 
   function addMealToLog() {
-    const idx = parseInt(document.getElementById('calcFoodSelect').value) || 0;
+    const idx = parseInt(document.getElementById('calcFoodSelect').value, 10) || 0;
     const f = foods[idx] || foods[0];
     const g = parseFloat(document.getElementById('calcGramsInput').value);
     if (!f || !Number.isFinite(g) || g <= 0 || g > 3000) {
@@ -2227,7 +2675,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
       return;
     }
     foods.push({ name: "⭐ " + name, kcal, p: Math.max(0, p), c: Math.max(0, c), f: Math.max(0, f) });
-    localStorage.setItem('tymon_foods_v270', JSON.stringify(foods));
+    localStorage.setItem('tymon_foods_v290', JSON.stringify(foods));
     document.getElementById('newFoodName').value = '';
     initFoodSelect();
   }
@@ -2268,282 +2716,9 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     } catch (e) { out.innerText = "❌ Błąd: " + e.message; }
   }
 
-  // ==================== SEKCJA 8: KOMPLETNY EGZAMIN PZJ / MOSiR BOCHNIA & MŁODY JUDOKA ====================
-  const EXAM_SYLLABUS_BY_BELT = {
-    "4.5": {
-      metaTitle: "🟡🟠 Arkusz Egzaminacyjny 4.5 Kyu (Pas Żółto-Pomarańczowy – MOSiR Bochnia / PZJudo)",
-      metaBody: "• <strong>Komisja / Trenerzy:</strong> MOSiR Bochnia (trener Grzegorz Maj / wymagania stopni dziecięcych PZJudo & Młody Judoka)\n• <strong>Zawodnik:</strong> Tymon (11 lat, waga 41,6–42 kg), aktualny stopień: 5 Kyu (żółty)\n• <strong>Wymogi formalne i motoryczne:</strong> odpowiedni staż i starty turniejowe (min. 4 starty) + test <strong>4 × 20</strong> (20 pompek, 20 brzuszków, 20 przysiadów, 20 mostków na barkach)\n• <strong>Zasada żelazna:</strong> wszystkie rzuty pokazujemy w ruchu (<em>Yakusoku-geiko</em>) na <strong>LEWĄ i PRAWĄ stronę</strong> bez krzyżowania nóg + obowiązuje znajomość materiału z 6 i 5 Kyu!",
-      groups: [
-        {
-          title: "1. Etykieta (Rei-ho), Poruszanie i Pady (Ukemi-waza)",
-          dualSides: false,
-          items: [
-            { id: "e45_reiho", label: "Rei-ho: ukłon przy wejściu/zejściu z Tatami (Joseki), Tachi-rei, Za-rei (kolejność kolan!) i wiązanie pasa Obi", techId: null, ytQuery: "Kodokan Judo Reiho etiquette bow" },
-            { id: "e45_kuzushi8", label: "Postawy Shizen-tai / Jigo-tai, kroki Ayumi-ashi / Tsugi-ashi, Tai-sabaki i Happo-no-kuzushi (8 kierunków wychyleń)", techId: null, ytQuery: "Happo no kuzushi Tai sabaki Kodokan Judo" },
-            { id: "e45_ukemi4", label: "4 Pady Ukemi: Koho/Ushiro-ukemi (w tył), Yoko-ukemi (L/P), Mae-ukemi (w przód), Zempo-kaiten-ukemi (przewrót przez bark)", techId: "t6_ukemi", ytQuery: "Kodokan Judo Ukemi breakfalls" }
-          ]
-        },
-        {
-          title: "2. Rzuty w Stójce (Nage-waza) na 4.5 Kyu – ZALICZ LEWĄ I PRAWĄ STRONĘ!",
-          dualSides: true,
-          items: [
-            { id: "e45_tsurigoshi", label: "Tsuri-goshi (rzut biodrowy z chwytem za pas na plecach)", techId: "t45_tsurigoshi", ytQuery: "Kodokan Tsuri goshi official" },
-            { id: "e45_okuriashi", label: "Okuri-ashi-harai (wycięcie obu stóp w ruchu bocznym bez podskakiwania)", techId: "t4_okuriashi", ytQuery: "Kodokan Okuri ashi barai official" },
-            { id: "e45_ipponseoi", label: "Ippon-seoi-nage (rzut przez plecy jednorącz na 2 ugiętych kolanach)", techId: "t5_ipponseoi", ytQuery: "Kodokan Ippon seoi nage official" },
-            { id: "e45_hizaguruma", label: "Hiza-guruma (koło wokół zewnętrznej strony kolana bez kopania)", techId: "t6_hizaguruma", ytQuery: "Kodokan Hiza guruma official" },
-            { id: "e45_ogoshi", label: "O-goshi (duży rzut biodrowy z głębokim wejściem poniżej pasa)", techId: "t6_ogoshi", ytQuery: "Kodokan O goshi official" }
-          ]
-        },
-        {
-          title: "3. Parter (Katame-waza), Wyjścia, Żółw, Sprawność (4×20) i Teoria",
-          dualSides: false,
-          items: [
-            { id: "e45_katagatame", label: "Kata-gatame (trzymanie barkowe – kontrola głowy i ramienia + szeroka podpora nogą)", techId: "t6_katagatame", ytQuery: "Kodokan Kata gatame official" },
-            { id: "e45_munegatame", label: "Mune-gatame (trzymanie klatką piersiową – docisk mostka i kontrola bliższej pachy)", techId: "t45_munegatame", ytQuery: "Mune gatame judo osaekomi" },
-            { id: "e45_escapes", label: "Praktyka Ne-waza: wyjścia z trzymań (Most Upa + Krewetka Ebi + kleszcze nogami), przejścia między trzymaniami i obracanie 'Żółwia'", techId: "t45_turtle1", ytQuery: "Judo osaekomi escapes turtle turnover" },
-            { id: "e45_fit20", label: "Test sprawnościowy 4.5 Kyu: 20 pompek + 20 brzuszków + 20 przysiadów + 20 mostków na barkach", techId: null, ytQuery: "Judo bridge neck shoulder exercises kids" },
-            { id: "e45_theory", label: "Teoria i komendy: Jigoro Kano (1882, Kodokan), zasady Judo, 4 fazy rzutu, komendy sędziowskie i liczebniki 1–10", techId: null, ytQuery: null }
-          ]
-        }
-      ]
-    },
-    "4": {
-      metaTitle: "🟠 Arkusz Egzaminacyjny 4 Kyu (Pełny Pas Pomarańczowy – PZJudo / MOSiR Bochnia)",
-      metaBody: "• <strong>Cel kolejny po 4.5 Kyu:</strong> pełny stopień <strong>4 Kyu (pas pomarańczowy)</strong>\n• <strong>Test sprawnościowy:</strong> norma rośnie do <strong>4 × 30</strong> (30 pompek, 30 brzuszków, 30 przysiadów, 30 mostków na barkach)\n• <strong>Wymagania techniczne:</strong> dynamiczne rzuty na obie strony, rzut poświęcenia <em>Tomoe-nage</em>, kombinacje (<em>Renraku-waza</em>), kontry (<em>Kaeshi-waza</em>) oraz pełny parter.",
-      groups: [
-        {
-          title: "1. Rzuty na 4 Kyu (Nage-waza) – ZALICZ LEWĄ I PRAWĄ STRONĘ!",
-          dualSides: true,
-          items: [
-            { id: "e40_uchimata", label: "Uchi-mata (wewnętrzne podcięcie udem w rotacji)", techId: "t35_uchimata", ytQuery: "Kodokan Uchi mata official" },
-            { id: "e40_haraigoshi", label: "Harai-goshi (zamiatający rzut biodrowy po zewnętrznej stronie uda)", techId: "t45_haraigoshi", ytQuery: "Kodokan Harai goshi official" },
-            { id: "e40_kosotogake", label: "Ko-soto-gake (małe zewnętrzne zahaczenie nogi hakiem)", techId: "t45_kosotogake", ytQuery: "Kodokan Ko soto gake official" },
-            { id: "e40_tomoenage", label: "Tomoe-nage (rzut poświęcenia po łuku z przejściem do parteru)", techId: "t4_tomoenage", ytQuery: "Kodokan Tomoe nage official" },
-            { id: "e40_sode", label: "Sode-tsuri-komi-goshi (rzut biodrowy z chwytem za oba rękawy)", techId: "t3_sodetsurikomi", ytQuery: "Kodokan Sode tsurikomi goshi official" },
-            { id: "e40_osotoguruma", label: "O-soto-guruma / Harai-tsuri-komi-ashi (koło przez obie nogi / zamiatanie cofającej stopy)", techId: "t4_osotoguruma", ytQuery: "Kodokan O soto guruma official" }
-          ]
-        },
-        {
-          title: "2. Parter 4 Kyu, Kombinacje, Kontry i Sprawność (4×30)",
-          dualSides: false,
-          items: [
-            { id: "e40_ushirokesa", label: "Ushiro-kesa-gatame (odwrotne trzymanie opasaniem twarzą do nóg) + wyjścia", techId: "t35_ushirokesa", ytQuery: "Kodokan Ushiro kesa gatame official" },
-            { id: "e40_renraku", label: "Kombinacje (Renraku-waza) i kontry (Kaeshi-waza, np. Tsubame-gaeshi, O-uchi-gaeshi, Uchi-mata-sukashi)", techId: "t35_tsubame", ytQuery: "Kodokan Tsubame gaeshi O uchi gaeshi" },
-            { id: "e40_fit30", label: "Test sprawnościowy 4 Kyu: 30 pompek + 30 brzuszków + 30 przysiadów + 30 mostków na barkach", techId: null, ytQuery: null }
-          ]
-        }
-      ]
-    },
-    "prev": {
-      metaTitle: "⚪🟡 Obowiązkowa Powtórka z Niższych Pasów (6 Kyu, 5.5 Kyu i 5 Kyu)",
-      metaBody: "• <strong>Uwaga egzaminacyjna:</strong> u trenera Grzegorza Maja egzamin jest <strong>kumulatywny</strong> – egzaminator w każdej chwili może poprosić o dowolny rzut lub trzymanie z białego i żółtego pasa na lewą i prawą stronę!",
-      groups: [
-        {
-          title: "1. Rzuty z 6–5 Kyu (muszą wchodzić na LEWĄ i PRAWĄ stronę bez krzyżowania nóg!)",
-          dualSides: true,
-          items: [
-            { id: "ep_deashi", label: "De-ashi-barai (wycięcie postępującej stopy)", techId: "t6_deashi", ytQuery: "Kodokan De ashi barai official" },
-            { id: "ep_osoto", label: "O-soto-gari & O-soto-otoshi (duże zewnętrzne podcięcie / wbicie)", techId: "t6_osoto", ytQuery: "Kodokan O soto gari official" },
-            { id: "ep_ouchi", label: "O-uchi-gari (duże wewnętrzne podcięcie po półkolu)", techId: "t6_ouchi", ytQuery: "Kodokan O uchi gari official" },
-            { id: "ep_kouchi", label: "Kouchi-gari & Ko-soto-gari (małe wewnętrzne i zewnętrzne podcięcie)", techId: "t5_kouchi", ytQuery: "Kodokan Kouchi gari official" },
-            { id: "ep_ukigoshi", label: "Uki-goshi, Koshi-guruma & Tsuri-komi-goshi (rzuty biodrowe)", techId: "t6_ukigoshi", ytQuery: "Kodokan Uki goshi Koshi guruma official" },
-            { id: "ep_taiotoshi", label: "Tai-otoshi, Sasae-tsuri-komi-ashi & Morote-seoi-nage", techId: "t5_taiotoshi", ytQuery: "Kodokan Tai otoshi Sasae tsurikomi ashi official" }
-          ]
-        },
-        {
-          title: "2. Trzymania z 6–5 Kyu (Osaekomi-waza + ucieczki z dołu)",
-          dualSides: false,
-          items: [
-            { id: "ep_kesa", label: "Hon-kesa-gatame & Kuzure-kesa-gatame (trzymania opasaniem + 3 wyjścia)", techId: "t6_kesa", ytQuery: "Kodokan Kesa gatame official" },
-            { id: "ep_shiho", label: "Yoko-shiho-gatame, Kami-shiho-gatame & Tate-shiho-gatame (z wariantami Kuzure)", techId: "t5_yokoshiho", ytQuery: "Kodokan Yoko shiho Kami shiho Tate shiho gatame" }
-          ]
-        }
-      ]
-    }
-  };
-
-  const EXAM_THEORY_BANK = [
-    { cat: "Historia & Twórca", q: "Kto, w którym roku i w jakiej szkole stworzył Judo oraz co dosłownie oznacza słowo JUDO?", a: "Twórcą Judo jest prof. Jigoro Kano w 1882 roku w Tokio – założył pierwszą szkołę Judo o nazwie KODOKAN. Słowo JUDO oznacza „Łagodną Drogę” (Ju – łagodność/ustępliwość, Do – droga/zasada)." },
-    { cat: "Zasady Judo", q: "Wymień i wyjaśnij główne zasady Judo sformułowane przez Jigoro Kano.", a: "1. Seiryoku-zenyo – maksimum skuteczności przy minimum wysiłku.\n2. Jita-kyoei – wzajemna pomoc i korzyść dla wspólnego dobra i rozwoju.\n3. Ju-yoku-go-o-seisu – ustąp, aby zwyciężyć (łagodność pokonuje siłę)." },
-    { cat: "Biomechanika Rzutu", q: "Wymień po japońsku 4 fazy wykonania rzutu oraz wyjaśnij, kim są TORI i UKE.", a: "1. Kumi-kata (uchwyt), 2. Kuzushi (wychylenie z równowagi), 3. Tsukuri (wejście pod rzut / przygotowanie), 4. Kake (rzut właściwy).\nTORI to zawodnik wykonujący technikę, a UKE to partner przyjmujący rzut." },
-    { cat: "Komendy Sędziowskie", q: "Co oznaczają komendy: Hajime, Matte, Sore-made, Osaekomi, Toketa, Sono-mama, Yoshi, Shido?", a: "• Hajime – początek walki / naprzód\n• Matte – przerwać walkę i wrócić na miejsca\n• Sore-made – koniec walki\n• Osaekomi – początek trzymania\n• Toketa – przerwanie trzymania (ucieczka)\n• Sono-mama – bezruch w parterze\n• Yoshi – wznowienie po Sono-mama\n• Shido – kara za przewinienie" },
-    { cat: "Uchwyt & Judoga", q: "Jak nazywają się części stroju do Judo oraz czym różni się ręka TSURITE od HIKITE?", a: "Strój to JUDOGI (bluza: Uwagi, spodnie: Zubon, pas: Obi).\nHIKITE to ręka ciągnąca za rękaw (Sode), a TSURITE to ręka unosząca/prowadząca na kołnierzu lub klapie (Eri)." },
-    { cat: "Etykieta Rei-ho", q: "Jak prawidłowo wykonuje się ukłon w klęku (Za-rei) w pozycji Seiza?", a: "Z pozycji stojącej najpierw klękamy na LEWE kolano, potem na PRAWE (siadamy na piętach w Seiza, palce stóp złączone). Kładziemy dłonie przed kolanami palcami lekko do środka i skłaniamy tułów bez odrywania pośladków od pięt. Wstajemy odwrotnie: najpierw PRAWA noga, potem LEWA." },
-    { cat: "Kierunki & Kroki", q: "Co to jest Happo-no-kuzushi oraz czym różni się chód Ayumi-ashi od Tsugi-ashi?", a: "Happo-no-kuzushi to 8 podstawowych kierunków wychylenia przeciwnika (przód, tył, lewo, prawo i 4 skosy).\nAyumi-ashi to zwykły krok przestawny (jedna stopa mija drugą), a Tsugi-ashi to krok dostawny/ślizgowy (jedna stopa goni drugą bez krzyżowania nóg!)." },
-    { cat: "Liczebniki 1–10", q: "Policz od 1 do 10 po japońsku!", a: "1 – Ichi, 2 – Ni, 3 – San, 4 – Shi (Yon), 5 – Go, 6 – Roku, 7 – Shichi (Nana), 8 – Hachi, 9 – Ku (Kyu), 10 – Ju." }
-  ];
-
-  const MLODY_JUDOKA_DICT = [
-    { title: "🔢 Liczebniki Japońskie (1–10)", body: "1: Ichi • 2: Ni • 3: San • 4: Shi (Yon) • 5: Go • 6: Roku • 7: Shichi • 8: Hachi • 9: Ku • 10: Ju" },
-    { title: "⚖️ Punktacja i Czas Trzymań", body: "Ippon (pełne zwycięstwo: czysty rzut na plecy lub 20s trzymania) • Waza-ari (pół punktu lub 10–19s trzymania; 2x Waza-ari = zwycięstwo)" },
-    { title: "👘 Budowa Judogi i Sali", body: "Dojo (sala treningowa) • Tatami (mata) • Joseki (miejsce honorowe) • Judogi (strój) • Uwagi (bluza) • Zubon (spodnie) • Obi (pas) • Eri (kołnierz) • Sode (rękaw)" },
-    { title: "🥋 Grupy Technik Kodokan", body: "Nage-waza (rzuty: Te-waza ręczne, Koshi-waza biodrowe, Ashi-waza nożne, Sutemi-waza poświęcenia) • Katame-waza (parter: Osaekomi-waza trzymania)" },
-    { title: "🎗️ Kolejność Pasów Uczniowskich", body: "6 Kyu (biały) ➔ 5 Kyu (żółty) ➔ 4.5 Kyu (żółto-pomarańczowy) ➔ 4 Kyu (pomarańczowy) ➔ 3.5 Kyu (pom.-zielony) ➔ 3 Kyu (zielony) ➔ 2 Kyu (niebieski) ➔ 1 Kyu (brązowy)" },
-    { title: "🏋️ Formy Treningu Judo", body: "Ukemi (pady) • Uchikomi (wejścia pod rzut bez rzutu) • Nage-komi (powtarzanie rzutów) • Yakusoku-geiko (ćwiczenie rzutów w ruchu) • Randori (walka szkoleniowa)" }
-  ];
-
-  let activeExamBelt = localStorage.getItem('tymon_exam_belt_v280') || '4.5';
-  let examDoneMap = JSON.parse(localStorage.getItem('tymon_exam_done_v280') || '{}');
-  let examTheoryIdx = 0;
-
-  function renderMlodyJudokaDict() {
-    const box = document.getElementById('mlodyJudokaDictBox');
-    if (!box) return;
-    box.innerHTML = MLODY_JUDOKA_DICT.map(d => `
-      <div class="dict-card">
-        <strong>${d.title}</strong>
-        <span>${d.body}</span>
-      </div>
-    `).join('');
-  }
-
-  function setExamSyllabusBelt(beltKey) {
-    activeExamBelt = beltKey;
-    localStorage.setItem('tymon_exam_belt_v280', beltKey);
-    document.getElementById('examTab_45').classList.toggle('active', beltKey === '4.5');
-    document.getElementById('examTab_40').classList.toggle('active', beltKey === '4');
-    document.getElementById('examTab_prev').classList.toggle('active', beltKey === 'prev');
-    renderExamSyllabus();
-    playSound('exp');
-  }
-
-  function toggleExamCheckKey(checkKey, checked) {
-    examDoneMap[checkKey] = !!checked;
-    localStorage.setItem('tymon_exam_done_v280', JSON.stringify(examDoneMap));
-    if (checked) addExp(15);
-    renderExamSyllabus();
-    autoSyncCloudSilent();
-  }
-
-  function computeBeltPct(beltKey) {
-    const pack = EXAM_SYLLABUS_BY_BELT[beltKey];
-    if (!pack) return { done: 0, total: 1, pct: 0 };
-    let total = 0, done = 0;
-    pack.groups.forEach(grp => {
-      grp.items.forEach(it => {
-        if (grp.dualSides) {
-          total += 2;
-          if (examDoneMap[it.id + '_L']) done++;
-          if (examDoneMap[it.id + '_R']) done++;
-        } else {
-          total += 1;
-          if (examDoneMap[it.id]) done++;
-        }
-      });
-    });
-    return { done, total: Math.max(1, total), pct: Math.round((done / Math.max(1, total)) * 100) };
-  }
-
-  function renderExamSyllabus() {
-    const pack = EXAM_SYLLABUS_BY_BELT[activeExamBelt] || EXAM_SYLLABUS_BY_BELT['4.5'];
-    document.getElementById('examClubMetaCard').innerHTML = `
-      <div class="exam-group-title"><span>${pack.metaTitle}</span></div>
-      <div style="font-size:0.78rem; color:var(--txt); line-height:1.48;">${pack.metaBody.replace(/\n/g, '<br>')}</div>
-    `;
-
-    const container = document.getElementById('examChecklistContainer');
-    container.innerHTML = pack.groups.map(grp => {
-      const rowsHtml = grp.items.map(it => {
-        const ytBtn = it.ytQuery
-          ? `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.ytQuery)}" target="_blank" rel="noopener" class="btn btn-yt" style="padding:4px 8px; font-size:0.69rem;">▶ Jak zrobić (YT)</a>`
-          : '';
-        const simBtn = it.techId
-          ? `<button class="btn btn-blue" style="padding:4px 8px; font-size:0.69rem;" onclick="jumpToKodokanTechnique('${it.techId}')">🥋 Symulator</button>
-             <button class="btn btn-ghost" style="padding:4px 7px; font-size:0.69rem;" onclick="addTechniqueToMyPlan('${it.techId}')">+ Plan</button>`
-          : '';
-
-        if (grp.dualSides) {
-          const kL = it.id + '_L';
-          const kR = it.id + '_R';
-          const okL = !!examDoneMap[kL];
-          const okR = !!examDoneMap[kR];
-          const rowDone = okL && okR;
-          return `
-            <div class="exam-check-row ${rowDone ? 'checked' : ''}">
-              <div style="flex:1; min-width:205px; font-size:0.8rem; font-weight:700;">${it.label}</div>
-              <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
-                ${ytBtn}
-                ${simBtn}
-                <label class="side-check-pill ${okL ? 'done' : ''}" style="margin:0;">
-                  <input type="checkbox" style="width:16px; height:16px; margin:0;" ${okL ? 'checked' : ''} onchange="toggleExamCheckKey('${kL}', this.checked)"> Lewa
-                </label>
-                <label class="side-check-pill ${okR ? 'done' : ''}" style="margin:0;">
-                  <input type="checkbox" style="width:16px; height:16px; margin:0;" ${okR ? 'checked' : ''} onchange="toggleExamCheckKey('${kR}', this.checked)"> Prawa
-                </label>
-              </div>
-            </div>
-          `;
-        } else {
-          const ok = !!examDoneMap[it.id];
-          return `
-            <div class="exam-check-row ${ok ? 'checked' : ''}">
-              <div style="flex:1; min-width:205px; font-size:0.8rem; font-weight:700;">${it.label}</div>
-              <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
-                ${ytBtn}
-                ${simBtn}
-                <input type="checkbox" style="width:20px; height:20px; margin:0; cursor:pointer;" ${ok ? 'checked' : ''} onchange="toggleExamCheckKey('${it.id}', this.checked)">
-              </div>
-            </div>
-          `;
-        }
-      }).join('');
-
-      return `<div class="exam-group-box"><div class="exam-group-title"><span>${grp.title}</span></div>${rowsHtml}</div>`;
-    }).join('');
-
-    const curStats = computeBeltPct(activeExamBelt);
-    document.getElementById('examReadinessBadge').innerText = `Gotowość: ${curStats.pct}% (${curStats.done}/${curStats.total})`;
-    document.getElementById('examReadinessBar').style.width = curStats.pct + '%';
-
-    const main45Stats = computeBeltPct('4.5');
-    const heroEl = document.getElementById('heroExamPct');
-    if (heroEl) heroEl.innerText = main45Stats.pct + '%';
-  }
-
-  function drawExamTheoryQuestion() {
-    examTheoryIdx = (examTheoryIdx + 1) % EXAM_THEORY_BANK.length;
-    const item = EXAM_THEORY_BANK[examTheoryIdx];
-    document.getElementById('examTheoryCatBadge').innerText = item.cat;
-    document.getElementById('examTheoryQText').innerText = "❓ " + item.q;
-    document.getElementById('examTheoryAText').style.display = 'none';
-    playSound('exp');
-  }
-
-  function toggleExamTheoryAnswer() {
-    const el = document.getElementById('examTheoryAText');
-    const item = EXAM_THEORY_BANK[examTheoryIdx];
-    el.innerText = "✅ Wzorcowa odpowiedź:\n" + item.a;
-    el.style.display = el.style.display === 'block' ? 'none' : 'block';
-  }
-
-  function speakExamTheory() {
-    const item = EXAM_THEORY_BANK[examTheoryIdx];
-    speakInstruction(`${item.q} Odpowiedź: ${item.a}`);
-  }
-
-  async function askAiExaminer() {
-    const userTxt = document.getElementById('aiExaminerAnswerInput').value.trim();
-    const out = document.getElementById('aiExaminerOutput');
-    if (!userTxt) return;
-    out.style.display = 'block';
-    out.innerText = "⏳ AI Egzaminator ocenia odpowiedź Tymka...";
-    const curQ = EXAM_THEORY_BANK[examTheoryIdx];
-    const apiKey = getSafeGeminiApiKey();
-    if (!apiKey) {
-      out.innerText = `ℹ️ Tryb lokalny (brak klucza API w ⚙️).\nPorównaj z wzorcem:\n${curQ.a}`;
-      return;
-    }
-    try {
-      const prompt = `Jesteś wymagającym, ale wspierającym egzaminatorem PZJudo w klubie MOSiR Bochnia (egzamin na 4.5 Kyu / 4 Kyu dla 11-letniego Tymona). Aktualnie wylosowane pytanie to: "${curQ.q}". Wpis Tymona/Taty: "${userTxt}". Oceń krótko po polsku (max 4 zdania), pochwal za dobre elementy, popraw ewentualne braki i daj 1 wskazówkę na matę.`;
-      const res = await callGeminiWithFallback([{ text: prompt }], apiKey);
-      out.innerText = `🎓 Werdykt AI Egzaminatora (${res.modelUsed}):\n` + res.text;
-      addExp(20);
-    } catch (e) {
-      out.innerText = `❌ Błąd AI: ${e.message}\nWzorzec lokalny: ${curQ.a}`;
-    }
-  }
-
-  // ==================== GŁOS, METRONOM, CHMURA, TIMERY I NAWIGACJA ====================
+  /*************************************************************************
+   * 5. LEKTOR, METRONOM, CHMURA GOOGLE, TIMERY I INICJALIZACJA
+   *************************************************************************/
   function speakInstruction(textToRead) {
     try {
       if (!('speechSynthesis' in window)) return;
@@ -2610,7 +2785,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     document.getElementById('bundleTransferInput').value = bundleStr;
     if (navigator.clipboard) navigator.clipboard.writeText(bundleStr).catch(() => {});
     document.getElementById('configStatusMsg').style.color = 'var(--green)';
-    document.getElementById('configStatusMsg').innerText = "📋 Skopiowano Pakiet! Wyślij go prywatnie na telefon Tymka (nie wklejaj publicznie!) i wczytaj w sekcji nr 3.";
+    document.getElementById('configStatusMsg').innerText = "📋 Skopiowano Pakiet! Wyślij go prywatnie na telefon Tymka (nie udostępniaj publicznie!) i wczytaj w sekcji nr 3.";
     updateHudStatusPill();
   }
 
@@ -2630,7 +2805,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
   }
 
   function collectFullGameState() {
-    return { exp: totalExp, stance: currentStance, masteryGoals, weeklyPlan: getWeeklyStateMap(), mealLog, examDoneMap, tymonGoal: TYMON_GOAL };
+    return { exp: totalExp, stance: currentStance, masteryGoals, weeklyPlan: getWeeklyStateMap(), mealLog, examDoneMap, activeExamBelt, tymonGoal: TYMON_GOAL };
   }
 
   function applyFullGameState(state) {
@@ -2653,13 +2828,17 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     if (Array.isArray(state.mealLog)) { mealLog = state.mealLog; localStorage.setItem('tymon_only_meals', JSON.stringify(mealLog)); }
     if (state.examDoneMap && typeof state.examDoneMap === 'object') {
       examDoneMap = state.examDoneMap;
-      localStorage.setItem('tymon_exam_done_v280', JSON.stringify(examDoneMap));
+      localStorage.setItem('tymon_exam_done_v290', JSON.stringify(examDoneMap));
+    }
+    if (state.activeExamBelt) {
+      activeExamBelt = parseFloat(state.activeExamBelt) || 4.5;
+      localStorage.setItem('tymon_exam_belt_v290', String(activeExamBelt));
     }
     if (state.tymonGoal && typeof state.tymonGoal === 'object') {
       TYMON_GOAL = { ...TYMON_GOAL, ...state.tymonGoal };
-      localStorage.setItem('tymon_goal_v280', JSON.stringify(TYMON_GOAL));
+      localStorage.setItem('tymon_goal_v290', JSON.stringify(TYMON_GOAL));
     }
-    updateHud(); renderMasteryGoals(); populateKodokanTechList(); renderWeeklyPlanView(); renderMealLog(); renderExamSyllabus();
+    updateHud(); renderMasteryGoals(); populateKodokanTechList(); renderWeeklyPlanView(); renderMealLog(); selectCumulativeExamBelt(activeExamBelt);
   }
 
   async function syncWithCloud(direction = 'save', silent = false) {
@@ -2689,7 +2868,7 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
 
   function exportSaveFile() {
     const blob = new Blob([JSON.stringify(collectFullGameState(), null, 2)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tymon-judo-save-v28.0.json'; a.click();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tymon-judo-save-v29.0.json'; a.click();
   }
 
   function importSaveFile(e) {
@@ -2775,12 +2954,9 @@ Włącz tryb „2. Kondycja Walki” – ekran podpowie Ci każdą z 6 rund: 1. 
     initFoodSelect();
     renderMealLog();
 
-    renderMlodyJudokaDict();
-    setExamSyllabusBelt(activeExamBelt);
-    document.getElementById('examTheoryCatBadge').innerText = EXAM_THEORY_BANK[0].cat;
-    document.getElementById('examTheoryQText').innerText = "❓ " + EXAM_THEORY_BANK[0].q;
-
+    selectCumulativeExamBelt(activeExamBelt);
     setJudoStance(currentStance);
+
     const heroImg = document.getElementById('fighterSprite');
     if (heroImg && heroImg.complete) initAppleTouchIconHD(heroImg);
     if (localStorage.getItem('tymon_gas_cloud_url')) {
